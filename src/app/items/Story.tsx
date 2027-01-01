@@ -9,7 +9,7 @@ import { Bar, Replay, useOnce, useSeen, type Hearing } from './Round.tsx';
 import { CUT, SILENT } from '../screens/Talk.tsx';
 import { Heard, Says, type Place, type Said } from './Speak.tsx';
 import * as story from './story.ts';
-import { TYPED_MAX, answersTo, isGood, pointsFor, questionIn, verdictOf, type Question, type Story, type Telling } from './story.ts';
+import { TYPED_MAX, answersTo, headOf, isGood, nounOf, pointsFor, questionIn, verdictOf, type Question, type Story, type Telling } from './story.ts';
 import { hadEach, type Told } from './told.ts';
 
 /** A story, and three questions about it. Everything is heard once, and after each question somebody speaks or types. The order is plain data, in story.ts. Recordings and typed words are only in the memory of this one exercise. */
@@ -28,10 +28,10 @@ export function StoryTurn({ form, item, timed, typed, mic, hands, hearing, again
   useEffect(() => { if (over) onTold({ secs: given.reduce((n, g) => n + g.secs, 0), ...(typed && given.some(g => g.typed.trim()) && { score: pointsFor(item, given.map(g => g.typed)) }) }); }, [over]);
   const anew = () => { hearing.player.stop(); hearing.player.open(); hands?.wake(); set(story.anew); };
   if (over) return <After {...place} item={item} given={given} typed={typed} again={again} last={last} hearing={hearing} onTold={onTold} onRedo={onRedo} onNext={onNext} />;
-  if (c.cut) return <Session {...place} scrollKey="cut" actions={<button type="button" class="btn main" onClick={anew}>Start this exercise again</button>}><header class="item-head"><h1>{item.title}</h1></header><Says>Something came between. Start this exercise again with the story: it still counts once.</Says></Session>;
+  if (c.cut) return <Session {...place} scrollKey="cut" actions={<button type="button" class="btn main" onClick={anew}>Start this exercise again</button>}><header class="item-head"><h1>{item.title}</h1></header><Says>Something came between. Start this exercise again with the {nounOf(item)}: it still counts once.</Says></Session>;
   const rest = { ...place, form, timed, mic, hands, hearing, onPass };
   if (at < 0) return <Heard key={turn} {...rest} item={item} onHeard={() => set(x => story.told(x, turn))} onDone={() => {}} />;
-  const q = item.asks[at]!, props = { ...rest, item: { ...item, recording: q.recording, look: PAUSE }, head: `Question ${at + 1} of ${item.asks.length}`, onAnew: anew }, give = (g: Given) => set(x => story.answered(x, turn, at, g));
+  const q = item.asks[at]!, props = { ...rest, item: { ...item, recording: q.recording, look: PAUSE }, head: headOf(item, at), onAnew: anew }, give = (g: Given) => set(x => story.answered(x, turn, at, g));
   return typed ? <TypeIt key={`${turn} ${at}`} {...props} onText={(text, secs) => give({ said: null, typed: text, secs: text.trim() ? secs : 0 })} />
     // A call, or a headset that was taken off. Silence is an answer like any other.
     : <Heard key={`${turn} ${at}`} {...props} onDone={said => (said.cut && said.cut !== SILENT ? set(x => story.cut(x, turn, at)) : give({ said, typed: '', secs: said.secs }))} />;
@@ -42,7 +42,7 @@ export function StoryOnce({ onCut, onDone, ...rest }: Place & { form: Form; item
   const { item } = rest, [c, set] = useState<Telling<Given>>(() => story.begin(item.asks.length)), { at, given } = c, over = story.isOver(c), q = item.asks[at];
   useLayoutEffect(() => { if (over) onDone(given); }, [over]);
   if (at < 0) return <Heard key={at} {...rest} timed onCut={onCut} onHeard={() => set(x => story.told(x, 0))} onDone={() => {}} />;
-  return q ? <Heard key={at} {...rest} timed onCut={onCut} item={{ ...item, recording: q.recording, look: PAUSE }} head={`Question ${at + 1} of ${item.asks.length}`} onDone={said => { if (said.cut && Object.values(CUT).includes(said.cut)) onCut(); set(x => story.answered(x, 0, at, { said, typed: '', secs: said.secs })); }} /> : null;
+  return q ? <Heard key={at} {...rest} timed onCut={onCut} item={{ ...item, recording: q.recording, look: PAUSE }} head={headOf(item, at)} onDone={said => { if (said.cut && Object.values(CUT).includes(said.cut)) onCut(); set(x => story.answered(x, 0, at, { said, typed: '', secs: said.secs })); }} /> : null;
 }
 
 /** The field is there while the question is heard, so that nobody waits for a keyboard. */
@@ -54,7 +54,7 @@ function TypeIt({ form, item, head, hearing, title, aside, onLeave, onAnew, onPa
   return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="do" actions={<>{over && <p class="ask-first" role="status">{sure && 'You have not written anything.'}</p>}{main}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={onPass}>Go on without it</button>}</>}>
     <Bar o={o} left={left} soon="The question comes in" />
     <header class="item-head"><h1 tabIndex={-1}>{head}</h1><p>Listen, and answer in a few words.</p></header>
-    {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again with the story: it still counts once.</Says>}
+    {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again with the {nounOf(item)}: it still counts once.</Says>}
     <section class="card dictated"><label for="answer">Your answer</label><input id="answer" type="text" value={text} maxLength={TYPED_MAX} autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={e => { field.current = e; plain(e); }} onKeyDown={e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); done(); } }} onInput={e => { setSure(false); setText(e.currentTarget.value); }} /></section>
   </Session>;
 }
@@ -65,7 +65,7 @@ function After({ item, given, typed, again, last, hearing, title, aside, onLeave
   const secs = given.reduce((n, g) => n + g.secs, 0), [right, of] = pointsFor(item, given.map(g => g.typed)), open = !typed && had.includes(null), back = !again && (typed ? right < of : had.includes(false));
   useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); return () => player.stop(); }, []);
   const say = (k: number, yes: boolean) => { const now = had.map((h, i) => (i === k ? yes : h)); setHad(now); setAsked(false); onTold({ secs, ...hadEach(item, now) }); };
-  return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="after" actions={<><p class="ask-first" role="status">{asked && open && 'Say for each question if you had it.'}</p><button type="button" class="btn main" aria-disabled={open} onClick={() => (open ? setAsked(true) : onNext(back))}>{last && !back ? 'End the round' : 'Next'}</button></>}>
+  return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="after" actions={<><p class="ask-first" role="status">{asked && open && (item.asks.length > 1 ? 'Say for each question if you had it.' : 'Say if you had it.')}</p><button type="button" class="btn main" aria-disabled={open} onClick={() => (open ? setAsked(true) : onNext(back))}>{last && !back ? 'End the round' : 'Next'}</button></>}>
     <header class="item-head"><h1 ref={top} tabIndex={-1}>{typed ? `${right} of ${of} right` : 'Did you have it?'}</h1><p><b>{asSentence(item.title)}</b>{!typed && secs > 0 && <> You spoke for {inWords(Math.max(1, secs))}.</>}{again && ' Not counted this time.'}{back && !open && ' This one comes back at the end of the round.'}</p></header>
     <Questions item={item} given={given} typed={typed} had={had} onHad={say} hearing={hearing} onRedo={onRedo} />
   </Session>;
@@ -89,7 +89,7 @@ function Questions({ item, given, typed = false, had, onHad, hearing, onRedo }: 
 /** A story in the look back at a mock exam. What the learner says about it is kept by the page. */
 export function StoryBack({ item, given, had, onHad, hearing }: { item: Story; given: readonly Given[]; had: readonly (boolean | null)[]; onHad: (had: readonly (boolean | null)[]) => void; hearing: Hearing }) {
   const top = useRef<HTMLHeadingElement>(null), secs = given.reduce((n, g) => n + g.secs, 0); useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); return () => hearing.player.stop(); }, []);
-  return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{secs > 0 ? 'Did you have it?' : 'Nothing was recorded'}</h1><p><b>{asSentence(item.title)}</b>{secs > 0 && <> You spoke for {inWords(Math.max(1, secs))}. The app did not mark it: say for each question if you had it.</>}</p></header>
+  return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{secs > 0 ? 'Did you have it?' : 'Nothing was recorded'}</h1><p><b>{asSentence(item.title)}</b>{secs > 0 && <> You spoke for {inWords(Math.max(1, secs))}. The app did not mark it: say {item.asks.length > 1 ? 'for each question ' : ''}if you had it.</>}</p></header>
     <Questions item={item} given={given} had={had} onHad={secs > 0 ? (k, yes) => onHad(had.map((h, i) => (i === k ? yes : h))) : undefined} hearing={hearing} /></>;
 }
 /** One question at a time: another one ends the model, which listens to one recording only. */

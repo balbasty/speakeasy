@@ -517,6 +517,21 @@ The content is `content/pte-home-a2.json`, with the same commands and `--exam pt
 - Common words and short sentences. Nothing is taken from B1, also no sentence. The drawings are those of B1, with their own title, points and model.
 - The voices are slower than at B1. They speak almost as fast as there, and `stretch` in the settings makes the sound slower afterwards. Said so slowly by the voice itself, many sentences began with a stray “uh”, and both speech models heard a word there. That gives about 115 words a minute for a sentence and 125 for a story, and the stories take 23 to 29 seconds. After that, both models heard every sentence as it is written, but for numbers in figures, and one sentence, which was written again. Some names are spelled in another way.
 - Texts of the page that are too hard for this level have an easy one in `src/app/items/easy.ts`. No sentence there has more than 17 words.
+
+## PTE Home A1
+
+The content is `content/pte-home-a1.json`, with `--exam pte-home-a1`. All that is above for A2 is true here, except this:
+
+| `kind` | Amount | Words |
+|---|---|---|
+| `repeat` | 66 | 3 to 7, one sentence |
+| `picture` | 15 | a `model` of 3 or 4 short sentences, 15 to 32 words, with “There is” or “There are” |
+| `hear-answer` | 15, each with 1 question | 18 to 35, by a woman and a man |
+
+- The present tense, and very common words.
+- Who says what matters, so a woman and a man talk, and a third voice asks the question. The id of its sound is that of the conversation with `-1`.
+- A reader with the conversations had all 15 answers. Two readers with only the titles and the questions guessed none.
+- A conversation takes 12 to 17 seconds. Both speech models were used as above. In very short texts the voice sometimes put an “s” after the last word, and both models heard “phones” or “gardens”. Those have another speed in `speeds`, or other words. Every answer was heard as it is written. No person has listened yet.
 - Nobody should know an answer without the story. In a trial, two language models that had only the titles and the questions found 2 of 45 each, and one that had the stories found all 45. No person has tried it yet. So no answer is what most people would say, and none needs knowledge of the world.
 - No sentence or story is one of Pearson's own. Five words in a row were compared with all its pages that we have: none was the same.
 

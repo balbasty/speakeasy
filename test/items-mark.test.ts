@@ -82,7 +82,7 @@ describe('the skills of a bank', () => {
   });
   it('stand in the table, also when there is none yet, and the table of the other exams is as it was', () => {
     expect(skillsIn({ ...banked(), course: undefined, bank: [] })).toEqual([]); expect(skillsFrom([{ ...banked(), bank: [] }])).toEqual({ [P]: [] }); expect(skillsFrom([banked()], `${P}:speaking+reading`)).toEqual({ [P]: ['speaking', 'reading'] }); expect(() => skillsFrom([banked()], `${P}:reading`)).toThrow('It must be an exam'); expect(skillsFrom([banked()], `${P}:`)).toEqual({}); expect(skillsFrom([banked()], `${P}:speaking`)).toEqual({ [P]: ['speaking'] });
-    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: four, 'pte-home-a2': ['speaking', 'listening'], 'pte-home-b1': ['speaking', 'listening'], 'skills-b1': four, 'skills-b2': four });
+    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: four, 'pte-home-a1': ['speaking', 'listening'], 'pte-home-a2': ['speaking', 'listening'], 'pte-home-b1': ['speaking', 'listening'], 'skills-b1': four, 'skills-b2': four });
   });
 });
 

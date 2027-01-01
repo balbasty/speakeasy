@@ -3,7 +3,7 @@ import { KINDS } from '../src/app/items/kinds.ts';
 import { PLAYED, bareWord, isHeard, isMany, isPlayed, markOf, pairsOf, wordsOf, type Played } from '../src/app/items/mark.ts';
 import { MOST } from '../src/app/items/run.ts';
 import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
-import { answersTo, questionIn, verdictOf, type Story } from '../src/app/items/story.ts';
+import { answersTo, nounOf, questionIn, verdictOf, type Story } from '../src/app/items/story.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
 import { KIND_IDS, SCENES, type Course, type Item, type Kind, type SectionId } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
@@ -13,15 +13,19 @@ import { isDoubtful, othersFor } from './spellings.ts';
 
 /** Checks an exam of many short items. How many gaps and options an item has is our choice: Pearson does not say it. */
 export const BANKED: readonly string[] = Object.keys(FORMS);
-/** What differs from exam to exam. `levels`: those of its items. `words`: how long a recording is, by its kind. `models`: the same for a model. `minutes`: the official span of each section. */
-interface Rules { fixed: { name: string; level: string; source: string }; levels: readonly string[]; words: Partial<Record<Kind, [number, number]>>; models: Partial<Record<Kind, [number, number]>>; minutes: Partial<Record<SectionId, [number, number]>> }
+/** What differs from exam to exam. `levels`: those of its items. `words`: how long a recording is, by its kind. `models`: the same for a model. `minutes`: the official span of each section. `talks`: the level is A1, so two people talk before a question, and a picture needs only a few short sentences. */
+interface Rules { talks?: true; fixed: { name: string; level: string; source: string }; levels: readonly string[]; words: Partial<Record<Kind, [number, number]>>; models: Partial<Record<Kind, [number, number]>>; minutes: Partial<Record<SectionId, [number, number]>> }
 const RULES: Record<string, Rules> = {
   'pte-academic': {
     fixed: { name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/' }, levels: ['B1', 'B2'],
     words: { repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] }, models: { figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] },
     minutes: { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] },
   },
-  'pte-home-a2': { // as at B1. The minutes are those of its specification, and then of its page
+  'pte-home-a1': { // two people talk, and then there is one question. Its specification says 17 minutes and its page 22. With our times it is 16
+    fixed: { name: 'PTE Home A1', level: 'A1', source: 'https://www.pearsonpte.com/pte-home/pte-home-a1/' }, levels: ['A1'], talks: true,
+    words: { repeat: [3, 7], 'hear-answer': [18, 35] }, models: { picture: [15, 32] }, minutes: { 'speaking-listening': [16, 22] },
+  },
+  'pte-home-a2': { // as at B1. Its specification says 17 minutes and its page 22. With our times it is 16
     fixed: { name: 'PTE Home A2', level: 'A2', source: 'https://www.pearsonpte.com/pte-home/pte-home-a2/' }, levels: ['A2'],
     words: { repeat: [5, 10], retell: [45, 60] }, models: { picture: [35, 60], retell: [30, 45] }, minutes: { 'speaking-listening': [18, 25] },
   },
@@ -116,10 +120,10 @@ function recorded(i: Extract<Checked, { recording: unknown }>, bad: Bad, within:
   else if (r.speakers.length > 2 || (r.speakers.length === 2 && r.speakers[0]!.sex === r.speakers[1]!.sex)) bad('two people who talk must be a woman and a man, so that they can be told apart');
 }
 /** Something to say. Only a person can judge it, so the points and the model must be there, and right. Lengths: those of the test, or our choice where nobody gives them. */
-function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
+function spoken(i: Spoken, { words, models, talks }: Rules, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
   const points = pointsOf(i), said = hasSound(i) ? saidIn(i.recording) : ''; if (hasSound(i)) { recorded(i, bad, within); within('words in the recording', wordsIn(said), ...words[i.kind]!); if (!/[.?!]$/.test(said)) bad('the last sentence has no end'); }
-  if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation' || i.kind === 'hear-answer') && i.recording.speakers.length !== 1) bad('one person speaks here');
-  if (i.kind === 'hear-answer') asked(i, bad, within, different);
+  if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation' || (i.kind === 'hear-answer' && !talks)) && i.recording.speakers.length !== 1) bad('one person speaks here');
+  if (i.kind === 'hear-answer') asked(i, !!talks, bad, within, different);
   if ('points' in i) { within('main points', points.length, 3, 6); different(points, 'main points'); for (const p of points) if (!/^\p{Lu}.*\.$/u.test(p)) bad(`“${p}” needs a capital letter and a full stop`); }
   if ('model' in i) within('words in the model', wordsIn(i.model.replace(/\n\n/g, ' ')), ...models[i.kind]!);
   if (i.kind === 'read-aloud') within('words in the text', wordsIn(i.text), 35, 60); if (i.kind === 'intro') within('words in the question', wordsIn(i.prompt), 15, 70);
@@ -127,7 +131,8 @@ function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, d
   if (i.kind === 'figure') fromFigures('', { prompt: '', model: `${i.model} ${i.points.join(' ')}` }, [i.figure], (p, what) => { bad(`${p.trim()} ${what}`); });
   if (i.kind === 'picture') { // the page names the place before anybody has spoken, and nothing else
     if (!SCENES.some(s => s === i.scene)) bad(`there is no picture “${i.scene}”`); if (!/^(an?|the) \p{Ll}[\p{Ll} ]+$/u.test(i.place)) bad(`the place “${i.place}” must be like “a kitchen”`); within('words about what is in it', wordsIn(i.shows), 35, 100);
-    if (!/\bI can see\b/.test(i.model)) bad('the model must have “I can see”'); if ((i.model.match(/\b(?:is|are) (?:\p{Ll}+ )?\p{Ll}+ing\b/gu) ?? []).length < 2) bad('the model must say at least twice what somebody is doing'); if (!/\b(maybe|perhaps|probably|I think)\b/i.test(i.model)) bad('the model must have a guess, such as “maybe”');
+    if (talks) { if (!/\bThere (?:is|are)\b/.test(i.model)) bad('the model must have “There is” or “There are”'); const all = i.model.split(/(?<=\.) /); within('sentences in the model', all.length, 3, 4); for (const s of all) within('words in a sentence of the model', wordsIn(s), 3, 12); }
+    else if (!/\bI can see\b/.test(i.model)) bad('the model must have “I can see”'); if (!talks && (i.model.match(/\b(?:is|are) (?:\p{Ll}+ )?\p{Ll}+ing\b/gu) ?? []).length < 2) bad('the model must say at least twice what somebody is doing'); if (!talks && !/\b(maybe|perhaps|probably|I think)\b/i.test(i.model)) bad('the model must have a guess, such as “maybe”');
   }
   if (i.kind === 'short-answer') {
     within('answers', i.accept.length, 1, 6); different(i.accept, 'answers'); const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
@@ -135,13 +140,14 @@ function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, d
   }
 }
 /** The questions about a story. Nobody hears them twice, and what is typed is marked: so each has answers that the app knows as right, and that nothing else on the page or in the other questions gives away. */
-function asked(i: Story, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
-  const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `, said = plain(saidIn(i.recording)), teller = i.recording.speakers[0]!.sex; within('questions', i.asks.length, 3, 3);
+function asked(i: Story, talks: boolean, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
+  const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `, said = plain(saidIn(i.recording)), teller = i.recording.speakers[0]!.sex; within('questions', i.asks.length, ...(talks ? [1, 1] : [3, 3]) as [number, number]);
+  if (talks && i.recording.speakers.map(s => s.sex).sort().join('') !== 'fm') bad('a woman and a man talk here, so that everybody hears who says what');
   i.asks.forEach((q, k) => {
-    const at = `question ${k + 1}`, r = q.recording, ask = saidIn(r), { best } = answersTo(q), key = plain(best).split(' ').filter(w => w.length > 2 && !['the', 'his', 'her', 'old', 'had', 'new'].includes(w)), other = plain(`${i.title} ${i.asks.filter(x => x !== q).map(questionIn).join(' ')}`);
-    if (r.id !== `${i.id}-${k + 1}`) bad(`${at}: the recording must be called ${i.id}-${k + 1}`); if (r.turns.length !== 1 || r.speakers.length !== 1) bad(`${at}: one person asks, in one turn`); if (r.speakers[0]?.sex === teller) bad(`${at}: whoever asks must sound different from whoever tells the story`);
+    const at = `question ${k + 1}`, r = q.recording, ask = saidIn(r), { best } = answersTo(q), key = plain(best).split(' ').filter(w => w.length > 2 && !['the', 'his', 'her', 'old', 'had', 'new', 'goes'].includes(w)), other = plain(`${i.title} ${i.asks.filter(x => x !== q).map(questionIn).join(' ')}`);
+    if (r.id !== `${i.id}-${k + 1}`) bad(`${at}: the recording must be called ${i.id}-${k + 1}`); if (r.turns.length !== 1 || r.speakers.length !== 1) bad(`${at}: one person asks, in one turn`); if (!talks && r.speakers[0]?.sex === teller) bad(`${at}: whoever asks must sound different from whoever tells the story`);
     within(`words in ${at}`, wordsIn(ask), 4, 16); if (!/\?$/.test(ask)) bad(`${at} has no question mark`); if (/[\d[\]]/.test(ask)) bad(`${at} has figures or brackets, and nobody can say them`);
-    within(`answers to ${at}`, q.accept.length, 1, 16); different(q.accept, `answers to ${at}`); for (const w of key) { if (!said.includes(` ${w} `)) bad(`${at}: “${w}” is not in the story`); if (other.includes(` ${w} `)) bad(`${at}: the title or another question gives “${w}” away`); }
+    within(`answers to ${at}`, q.accept.length, 1, 16); different(q.accept, `answers to ${at}`); for (const w of key) { if (!said.includes(` ${w} `)) bad(`${at}: “${w}” is not in the ${nounOf(i)}`); if (other.includes(` ${w} `)) bad(`${at}: the title or another question gives “${w}” away`); }
     for (const a of q.accept) if (verdictOf(q, a).is !== 'right') bad(`${at}: “${a}” would not be marked as right`);
     for (const w of q.not ?? []) { if (verdictOf(q, w).is !== 'wrong') bad(`${at}: “${w}” is in \`not\`, and would be right`); if (verdictOf({ ...q, not: [] }, w).is === 'wrong') bad(`${at}: “${w}” need not be in \`not\``); }
   });

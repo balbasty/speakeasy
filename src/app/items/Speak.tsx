@@ -13,6 +13,7 @@ import { Session } from '../ui/Session.tsx';
 import { drawingOf } from './drawn.ts';
 import { easyDo } from './easy.ts';
 import { placeOf, type Form } from './forms.ts';
+import { nounOf } from './story.ts';
 import { Bar, useOnce, type Hearing } from './Round.tsx';
 import * as say from './say.ts';
 import { ownMost, timesOf, type Speech, type Spoken, type SpokenTo } from './say.ts';
@@ -37,7 +38,7 @@ export function Heard({ item, hearing, onPass, onHeard, onAnew, ...rest }: Omit<
   const main = o.is === 'look' && !rest.onCut && !head ? <button key="main" type="button" class="btn main" onClick={play}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { if (onAnew) return onAnew(); hearing.player.open(); rest.hands?.wake(); again(); }}>Start this exercise again</button> : o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled>{rest.onCut ? 'Next' : 'Listen'}</button>;
   return <Session title={rest.title} onLeave={rest.onLeave} aside={rest.aside} scrollKey="do" actions={<>{main}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={onPass}>Go on without it</button>}</>}>
     <Bar o={o} left={left} soon={head ? 'The question comes in' : 'The sound starts in'} /><Head form={rest.form} item={item} head={head} />
-    {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again{head && ' with the story'}: it still counts once.</Says>}
+    {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again{head && ` with the ${item.kind === 'hear-answer' ? nounOf(item) : 'story'}`}: it still counts once.</Says>}
     <Matter item={item} /><p class="sr" role="status">{o.is === 'look' && !head && `The sound starts in ${item.look ?? placeOf(rest.form, item.kind).look} seconds.`}</p>
   </Session>;
 }

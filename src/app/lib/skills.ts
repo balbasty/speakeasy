@@ -4,7 +4,7 @@ import { inList } from './phases.ts';
 /** What the app says about an exam of which it has only some skills, in any order: see SKILLS in config.ts. `have`: those that are here. */
 export const FOUR: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'], first = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 /** The skills that an exam tests, where it is taken skill by skill or has many short items, and does not test all four. */
-const TESTS: Readonly<Record<string, readonly Skill[]>> = { 'pte-home-a2': ['speaking', 'listening'], 'pte-home-b1': ['speaking', 'listening'] };
+const TESTS: Readonly<Record<string, readonly Skill[]>> = { 'pte-home-a1': ['speaking', 'listening'], 'pte-home-a2': ['speaking', 'listening'], 'pte-home-b1': ['speaking', 'listening'] };
 export const testedIn = (id: string): readonly Skill[] => TESTS[id] ?? FOUR;
 export const skillsOf = (id: string): readonly Skill[] => SKILLS[id] ?? [];
 /** Whether the app has anything of an exam that comes skill by skill. One of many short items can be here before any of its skills is whole. */

@@ -1,0 +1,513 @@
+{
+  "speed": 0.9,
+  "stretch": 0.76,
+  "speeds": {
+    "sa-garden": 0.95,
+    "ca-doctor-1": 1,
+    "ca-class:4": 0.95
+  },
+  "loudness": -18,
+  "turnRest": 0.6,
+  "lead": 0.4,
+  "casts": {
+    "sa-tea": [
+      "bf_lily"
+    ],
+    "sa-name": [
+      "bm_lewis"
+    ],
+    "sa-from": [
+      "bf_isabella"
+    ],
+    "sa-two": [
+      "bm_lewis"
+    ],
+    "sa-cold": [
+      "bf_lily"
+    ],
+    "sa-time": [
+      "bm_george"
+    ],
+    "sa-kitchen": [
+      "bf_isabella"
+    ],
+    "sa-table": [
+      "bm_lewis"
+    ],
+    "sa-bread": [
+      "bf_lily"
+    ],
+    "sa-open": [
+      "bm_george"
+    ],
+    "sa-seven": [
+      "bf_isabella"
+    ],
+    "sa-car": [
+      "bm_lewis"
+    ],
+    "sa-red": [
+      "bf_lily"
+    ],
+    "sa-job": [
+      "bm_george"
+    ],
+    "sa-sister": [
+      "bf_isabella"
+    ],
+    "sa-bag": [
+      "bm_lewis"
+    ],
+    "sa-shop": [
+      "bf_lily"
+    ],
+    "sa-much": [
+      "bm_george"
+    ],
+    "sa-milk": [
+      "bf_isabella"
+    ],
+    "sa-apples": [
+      "bm_lewis"
+    ],
+    "sa-water": [
+      "bf_lily"
+    ],
+    "sa-bus": [
+      "bm_george"
+    ],
+    "sa-late": [
+      "bf_isabella"
+    ],
+    "sa-street": [
+      "bm_lewis"
+    ],
+    "sa-left": [
+      "bf_lily"
+    ],
+    "sa-tickets": [
+      "bm_george"
+    ],
+    "sa-train": [
+      "bf_isabella"
+    ],
+    "sa-walk": [
+      "bm_lewis"
+    ],
+    "sa-dog": [
+      "bf_lily"
+    ],
+    "sa-cat": [
+      "bm_george"
+    ],
+    "sa-like": [
+      "bf_isabella"
+    ],
+    "sa-football": [
+      "bm_lewis"
+    ],
+    "sa-swim": [
+      "bf_lily"
+    ],
+    "sa-book": [
+      "bm_george"
+    ],
+    "sa-tv": [
+      "bf_isabella"
+    ],
+    "sa-party": [
+      "bm_lewis"
+    ],
+    "sa-monday": [
+      "bf_lily"
+    ],
+    "sa-teacher": [
+      "bm_george"
+    ],
+    "sa-yourname": [
+      "bf_isabella"
+    ],
+    "sa-again": [
+      "bm_lewis"
+    ],
+    "sa-slow": [
+      "bf_lily"
+    ],
+    "sa-doctor": [
+      "bm_george"
+    ],
+    "sa-tired": [
+      "bf_isabella"
+    ],
+    "sa-head": [
+      "bm_lewis"
+    ],
+    "sa-tablets": [
+      "bf_lily"
+    ],
+    "sa-home": [
+      "bm_george"
+    ],
+    "sa-rain": [
+      "bf_isabella"
+    ],
+    "sa-coat": [
+      "bm_lewis"
+    ],
+    "sa-newshoes": [
+      "bf_lily"
+    ],
+    "sa-flat": [
+      "bm_george"
+    ],
+    "sa-bath": [
+      "bf_isabella"
+    ],
+    "sa-door": [
+      "bm_lewis"
+    ],
+    "sa-phone": [
+      "bf_lily"
+    ],
+    "sa-number": [
+      "bm_george"
+    ],
+    "sa-friend": [
+      "bf_isabella"
+    ],
+    "sa-meet": [
+      "bm_lewis"
+    ],
+    "sa-married": [
+      "bf_lily"
+    ],
+    "sa-old": [
+      "bm_george"
+    ],
+    "sa-soup": [
+      "bf_isabella"
+    ],
+    "sa-fish": [
+      "bm_lewis"
+    ],
+    "sa-clean": [
+      "bf_lily"
+    ],
+    "sa-chair": [
+      "bm_george"
+    ],
+    "sa-hotel": [
+      "bf_isabella"
+    ],
+    "sa-help": [
+      "bm_lewis"
+    ],
+    "sa-garden": [
+      "bf_lily"
+    ],
+    "sa-thanks": [
+      "bm_george"
+    ],
+    "ca-dinner": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "ca-dinner-1": [
+      "bm_lewis"
+    ],
+    "ca-train": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "ca-train-1": [
+      "bf_lily"
+    ],
+    "ca-bag": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "ca-bag-1": [
+      "bf_emma"
+    ],
+    "ca-keys": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "ca-keys-1": [
+      "bf_lily"
+    ],
+    "ca-work": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "ca-work-1": [
+      "bm_lewis"
+    ],
+    "ca-coffee": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "ca-coffee-1": [
+      "bf_lily"
+    ],
+    "ca-monday": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "ca-monday-1": [
+      "bf_isabella"
+    ],
+    "ca-garage": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "ca-garage-1": [
+      "bf_lily"
+    ],
+    "ca-flat": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "ca-flat-1": [
+      "bm_lewis"
+    ],
+    "ca-doctor": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "ca-doctor-1": [
+      "bf_lily"
+    ],
+    "ca-class": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "ca-class-1": [
+      "bf_isabella"
+    ],
+    "ca-pears": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "ca-pears-1": [
+      "bf_lily"
+    ],
+    "ca-party": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "ca-party-1": [
+      "bm_lewis"
+    ],
+    "ca-photo": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "ca-photo-1": [
+      "bf_lily"
+    ],
+    "ca-cat": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "ca-cat-1": [
+      "bf_isabella"
+    ]
+  },
+  "lines": {
+    "ca-bag": "b3e0662aaebd3e0d",
+    "ca-bag-1": "f2539453be54544a",
+    "ca-cat": "3dbe6a8984800ac1",
+    "ca-cat-1": "81302445a8c91a0d",
+    "ca-class": "1d4a27513fbf5ba2",
+    "ca-class-1": "748959fc7b1366a1",
+    "ca-coffee": "1532e3bc9b45f704",
+    "ca-coffee-1": "c1d21ebb5b1c5226",
+    "ca-dinner": "f7d32e014859ff59",
+    "ca-dinner-1": "f6bbc45a553b102d",
+    "ca-doctor": "007ab6f7e75d12ce",
+    "ca-doctor-1": "1ee762f1c264a174",
+    "ca-flat": "c481255c39bdae9b",
+    "ca-flat-1": "a3bd3adfd0ae4b37",
+    "ca-garage": "c0a18f43599dd61c",
+    "ca-garage-1": "73e019d6fb142829",
+    "ca-keys": "0f83ce8ffb798cc0",
+    "ca-keys-1": "3bd384a94c1ad0e7",
+    "ca-monday": "c368be0ccbd31a39",
+    "ca-monday-1": "2ddec4a38887be44",
+    "ca-party": "8c5e4f5a0a91d873",
+    "ca-party-1": "e9858fcd5d009ddc",
+    "ca-pears": "b812d949ccd694f0",
+    "ca-pears-1": "0a4b5090724a98b0",
+    "ca-photo": "149a3582d45c53a7",
+    "ca-photo-1": "b83c59834d4855d9",
+    "ca-train": "c2b15760d5f997c9",
+    "ca-train-1": "0b4eeed62a9530fa",
+    "ca-work": "9f101e93fbb0e02e",
+    "ca-work-1": "1dcea2123895b30b",
+    "sa-again": "1f9ac52207c4b780",
+    "sa-apples": "2434f2fa1b96c362",
+    "sa-bag": "4f6e861458a1d948",
+    "sa-bath": "b69d556dfe598213",
+    "sa-book": "b189a1b25b709978",
+    "sa-bread": "655aba08f15c1439",
+    "sa-bus": "cfefb4db3b86d918",
+    "sa-car": "a7fe91dc7ec5cb67",
+    "sa-cat": "700fbf5aefdfa082",
+    "sa-chair": "04f355ef46bf118f",
+    "sa-clean": "5905f1513b3f65f6",
+    "sa-coat": "7ac0cdb7b4cbba91",
+    "sa-cold": "156e044a319cb91c",
+    "sa-doctor": "e7ff15f9eeb680cc",
+    "sa-dog": "df56561b0729ca08",
+    "sa-door": "d3a211c8ae881c88",
+    "sa-fish": "a8290bf348b23772",
+    "sa-flat": "d8ec56480de55fb5",
+    "sa-football": "ef866fae9c65b196",
+    "sa-friend": "0765ca9074db76b7",
+    "sa-from": "d41d543d2ceedcde",
+    "sa-garden": "3ded3b83ff4b5d48",
+    "sa-head": "99c36f8699fef685",
+    "sa-help": "44c339fc4bf93efc",
+    "sa-home": "306c0857f939debe",
+    "sa-hotel": "60e13f6d25a4b1ca",
+    "sa-job": "943f5d51b4a96191",
+    "sa-kitchen": "f26a50258117ffa4",
+    "sa-late": "738f2c1adcea9fe3",
+    "sa-left": "6984dd646c49472f",
+    "sa-like": "5f944eacac38a060",
+    "sa-married": "510bf920cfc11ae9",
+    "sa-meet": "f5e6076b4d99f811",
+    "sa-milk": "d8fa02141ace35e2",
+    "sa-monday": "694c379bd89c3464",
+    "sa-much": "acb4634c19f60c7c",
+    "sa-name": "62db8873e4d0afa0",
+    "sa-newshoes": "eb3d18aad3efb7b7",
+    "sa-number": "82100135429dd907",
+    "sa-old": "53aed617fd3d4997",
+    "sa-open": "860ddb5a905fb144",
+    "sa-party": "f68f6d30a49bbf3a",
+    "sa-phone": "f15eace787f1735f",
+    "sa-rain": "23f4f4db67518ee5",
+    "sa-red": "ccd315f735b76be0",
+    "sa-seven": "8ae7217b7a1cf57e",
+    "sa-shop": "689c676f7b83a0b1",
+    "sa-sister": "06070e7142596e78",
+    "sa-slow": "698766ecd1f09061",
+    "sa-soup": "06138e11d2dbdd10",
+    "sa-street": "727a6a42592457af",
+    "sa-swim": "8f376ed53a8adebb",
+    "sa-table": "0daa02816f7c3e33",
+    "sa-tablets": "4c40686527b725e5",
+    "sa-tea": "92c51b342eab9b3f",
+    "sa-teacher": "ebb7f32894ce6b7d",
+    "sa-thanks": "669e7d8e9daf3c8e",
+    "sa-tickets": "7c5263f40a94661c",
+    "sa-time": "7c3a8c031b5b6550",
+    "sa-tired": "6d24648ffe817dd7",
+    "sa-train": "15cb718ba252e553",
+    "sa-tv": "6d314515f6abc16b",
+    "sa-two": "e22ba37c3131044c",
+    "sa-walk": "c6aff76b4dacddf4",
+    "sa-water": "ffa9394477a20bdd",
+    "sa-yourname": "f3b44de6d9b9f9a6"
+  },
+  "bitrates": {
+    "sa-tea": 40,
+    "sa-name": 40,
+    "sa-from": 40,
+    "sa-two": 40,
+    "sa-cold": 40,
+    "sa-time": 40,
+    "sa-kitchen": 40,
+    "sa-table": 40,
+    "sa-bread": 40,
+    "sa-open": 40,
+    "sa-seven": 40,
+    "sa-car": 40,
+    "sa-red": 40,
+    "sa-job": 40,
+    "sa-sister": 40,
+    "sa-bag": 40,
+    "sa-shop": 40,
+    "sa-much": 40,
+    "sa-milk": 40,
+    "sa-apples": 40,
+    "sa-water": 40,
+    "sa-bus": 40,
+    "sa-late": 40,
+    "sa-street": 40,
+    "sa-left": 40,
+    "sa-tickets": 40,
+    "sa-train": 40,
+    "sa-walk": 40,
+    "sa-dog": 40,
+    "sa-cat": 40,
+    "sa-like": 40,
+    "sa-football": 40,
+    "sa-swim": 40,
+    "sa-book": 40,
+    "sa-tv": 40,
+    "sa-party": 40,
+    "sa-monday": 40,
+    "sa-teacher": 40,
+    "sa-yourname": 40,
+    "sa-again": 40,
+    "sa-slow": 40,
+    "sa-doctor": 40,
+    "sa-tired": 40,
+    "sa-head": 40,
+    "sa-tablets": 40,
+    "sa-home": 40,
+    "sa-rain": 40,
+    "sa-coat": 40,
+    "sa-newshoes": 40,
+    "sa-flat": 40,
+    "sa-bath": 40,
+    "sa-door": 40,
+    "sa-phone": 40,
+    "sa-number": 40,
+    "sa-friend": 40,
+    "sa-meet": 40,
+    "sa-married": 40,
+    "sa-old": 40,
+    "sa-soup": 40,
+    "sa-fish": 40,
+    "sa-clean": 40,
+    "sa-chair": 40,
+    "sa-hotel": 40,
+    "sa-help": 40,
+    "sa-garden": 40,
+    "sa-thanks": 40,
+    "ca-dinner": 40,
+    "ca-dinner-1": 40,
+    "ca-train": 40,
+    "ca-train-1": 40,
+    "ca-bag": 40,
+    "ca-bag-1": 40,
+    "ca-keys": 40,
+    "ca-keys-1": 40,
+    "ca-work": 40,
+    "ca-work-1": 40,
+    "ca-coffee": 40,
+    "ca-coffee-1": 40,
+    "ca-monday": 40,
+    "ca-monday-1": 40,
+    "ca-garage": 40,
+    "ca-garage-1": 40,
+    "ca-flat": 40,
+    "ca-flat-1": 40,
+    "ca-doctor": 40,
+    "ca-doctor-1": 40,
+    "ca-class": 40,
+    "ca-class-1": 40,
+    "ca-pears": 40,
+    "ca-pears-1": 40,
+    "ca-party": 40,
+    "ca-party-1": 40,
+    "ca-photo": 40,
+    "ca-photo-1": 40,
+    "ca-cat": 40,
+    "ca-cat-1": 40
+  }
+}

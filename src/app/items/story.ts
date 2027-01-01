@@ -7,6 +7,10 @@ import type { ItemOf } from './types.ts';
 /** A story with questions: the story once, then each question once, and an answer after each. Nothing here knows about sounds, the microphone or the page. */
 export type Story = ItemOf<'hear-answer'>;
 export type Question = Story['asks'][number];
+/** What the page calls it: two people have a conversation. */
+export const nounOf = ({ recording }: Pick<Story, 'recording'>): 'story' | 'conversation' => (recording.speakers.length > 1 ? 'conversation' : 'story');
+/** What stands over a question while it is heard, counted from 0. */
+export const headOf = (s: Pick<Story, 'asks'>, k: number): string => (s.asks.length > 1 ? `Question ${k + 1} of ${s.asks.length}` : 'The question');
 export const questionIn = (q: Question): string => q.recording.turns[0]!.text;
 
 /* ---------- The order of the exercise ---------- */

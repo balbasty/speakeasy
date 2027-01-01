@@ -1,10 +1,14 @@
 // PTE Home at the easy levels: the same exercises as at B1 with easy words, one entry in the list with a button for each level, and a mock exam of its own. Called by e2e/run.mjs.
 import assert from 'node:assert/strict';
+import { homelyA1 } from '../test/fixture/pte-home-a1.ts';
 import { homelyA2 } from '../test/fixture/pte-home-a2.ts';
 
 const NONE = /(?!)/, NOT = /undefined|NaN|null|\[object|for now|PTE score|scores? for reading|all four|silence|experimental|publish|(?<!if )you (?:will|would) pass\b/i;
 /** What differs from level to level. `kinds`: what the mock exam has, in its order, with the name of each on the screen. */
 const LEVELS = {
+  'pte-home-a1': { level: 'A1', bank: homelyA1().bank, minutes: 22, ours: 16, times: '22 times', last: 'hear-answer',
+    kinds: [['repeat', 'Say it again', 'You hear a sentence. Then you say it.', 'You have 15 seconds to speak. We chose the time.'], ['picture', 'Describe a picture', 'You see a picture. Then you say what is there.', 'You have 25 seconds to get ready. Then you have 40 seconds to speak. The time to get ready is the same as in the test. We chose the time to speak.'], ['hear-answer', 'Listen and answer', 'Two people talk. Then you answer one question.', 'You have 10 seconds for each answer. We chose the time.']],
+    first: 'Level A1 is for people who want their first family visa.', about: ['GOV.UK asks for level A1 or higher', 'the sportsperson visa', 'Then GOV.UK asks for level A2.', 'level A1 is not enough', 'Read on GOV.UK on 1 January 2027.', 'We chose the time to speak.', 'GOV.UK about English for a family visa', 'one question after each conversation'] },
   'pte-home-a2': { level: 'A2', bank: homelyA2().bank, minutes: 25, ours: 20, times: '22 to 23 times', last: 'retell',
     kinds: [['repeat', 'Say it again', 'You hear a sentence. Then you say it.', 'You have 15 seconds to speak. We chose the time.'], ['picture', 'Describe a picture', 'You see a picture. Then you say what is there.', 'You have 25 seconds to get ready. Then you have 40 seconds to speak. We chose the times.'], ['retell', 'Say what you heard', 'You hear a short story. Then you tell it.', 'You have 10 seconds to get ready. Then you have 30 seconds to speak. We chose the times.']],
     first: 'Level A2 is for people who have a family visa and want to stay longer.', about: ['Then GOV.UK asks for level A2 or higher', 'Then GOV.UK asks for level A1.', 'level A2 is not enough', 'Read on GOV.UK on 1 January 2027.', 'We chose the times in this app.', 'GOV.UK about English for a family visa', 'you tell a story again'] },
@@ -32,10 +36,18 @@ export async function easyAt({ step, open, fits, size, viewport, phone, levels }
            await tap('Stop'); await says('Listen to yourself'); assert.match(await main(page), /The app does not give you points\./); if (!k) await fits(page, `${tag}-${kind}-after`, true);
           if (kind === 'repeat') await tap(k < 2 ? 'Next' : 'End the round');
         }
-        if (kind !== 'repeat') { await page.getByLabel('This is the easy point 2.').check({ force: true }); await tap('Show an example'); await page.getByRole('heading', { name: 'An example' }).waitFor(); }
+        if (kind !== 'repeat') { await page.getByLabel(/This is the (easy|short) point 2/).check({ force: true }); await tap('Show an example'); await page.getByRole('heading', { name: 'An example' }).waitFor(); }
         await page.locator('.session-actions').getByRole('button', { name: /Practise/ }).click();
       }
       await p.micOff(); const all = rounds(await p.state(), id); assert.deepEqual(all.map(r => [r.phase, r.about.length]), X.kinds.filter(k => k[0] !== 'hear-answer').map(k => [k[0], k[0] === 'repeat' ? 3 : 1])); assert.ok(all.flatMap(r => r.about).every(x => X.bank.some(i => i.id === x))); assert.equal((await p.state()).v, 5); await p.context.close();
+    });
+    if (X.last === 'hear-answer') await step(`${size}: PTE Home ${L}, two people talk, and one question, spoken and typed`, async () => {
+      const p = await open(device, NONE), { page, tap, says } = p, setup = async () => { await p.at('practise/quick/hear-answer'); await page.getByRole('group', { name: 'How many exercises?' }).getByRole('button', { name: '3', exact: true }).click(); }, head = t => page.locator('.item-head h1').getByText(t, { exact: true }).waitFor();
+      await setup(); assert.match(await main(page), /In the test this is “Conversation: Listen and Answer”\. It comes 5 times\./); assert.doesNotMatch(await main(page), /story|three questions/i); await tap('Start and record');
+      for (let k = 0; k < 3; k++) { await page.getByText('Listen to the two people. Then you hear one question.').waitFor(); await now(page); await head('The question'); await bar(page, 'Speak now'); if (!k) await fits(page, `${tag}-question`); await page.waitForTimeout(1200); await tap('Stop'); await says('Did you have it?'); await page.getByText('What does the man have?').waitFor(); if (!k) { await page.locator('.session-actions').getByRole('button', { name: 'Next', exact: true }).click({ force: true }); await page.getByText('Say if you had it.').waitFor(); await page.locator('summary', { hasText: 'Read what was said' }).click(); await page.locator('.transcript').getByText('There is an old marble in the box.').waitFor(); await fits(page, `${tag}-answer`, true); } assert.doesNotMatch(await main(page), /story/i); await tap('I had it'); await tap(k < 2 ? 'Next' : 'End the round'); }
+      await says('End of the round'); await p.at('home'); await p.micOff();
+      await setup(); await tap('Type'); await page.getByText('The app checks what you type.').waitFor(); await fits(page, `${tag}-type-setup`, true); await page.getByRole('button', { name: 'Start', exact: true }).click(); for (let k = 0; k < 3; k++) { await now(page); await head('The question'); await bar(page, 'The recording is over'); await page.getByLabel('Your answer').fill('marble'); await tap('Next'); await says('1 of 1 right'); await tap(k < 2 ? 'Next' : 'End the round'); }
+      const [a, b] = rounds(await p.state(), id); assert.deepEqual([a.ticked.length, a.missed.length, 'score' in a, b.score], [3, 0, false, [3, 3]]); await p.context.close();
     });
     await step(`${size}: PTE Home ${L}, its mock exam`, async () => {
       const p = await open(device, /ERR_INTERNET_DISCONNECTED .*\/assets\//), { page, tap, says } = p, story = X.last === 'hear-answer'; await page.clock.install(); await p.at('practise/mock'); await says('Mock exam'); const text = await main(page);

@@ -1,0 +1,2483 @@
+{
+  "id": "pte-home-a1",
+  "name": "PTE Home A1",
+  "level": "A1",
+  "source": "https://www.pearsonpte.com/pte-home/pte-home-a1/",
+  "greeting": [],
+  "closing": [],
+  "mock": {
+    "minutes": 0,
+    "start": [],
+    "end": [],
+    "parts": []
+  },
+  "course": {
+    "sections": [
+      { "id": "speaking-listening", "minutes": 16, "blocks": [
+        { "kind": "repeat", "count": 22 }, { "kind": "picture", "count": 5 }, { "kind": "hear-answer", "count": 5 } ] }
+    ]
+  },
+  "bank": [
+    {
+      "kind": "repeat",
+      "id": "sa-tea",
+      "title": "A hot drink",
+      "level": "A1",
+      "recording": {
+        "id": "sa-tea",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'd like a cup of tea."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-name",
+      "title": "Hello",
+      "level": "A1",
+      "recording": {
+        "id": "sa-name",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My name is Anna."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-from",
+      "title": "My country",
+      "level": "A1",
+      "recording": {
+        "id": "sa-from",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I come from a small town."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-two",
+      "title": "My children",
+      "level": "A1",
+      "recording": {
+        "id": "sa-two",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I have two sons."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-cold",
+      "title": "The weather",
+      "level": "A1",
+      "recording": {
+        "id": "sa-cold",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It's very cold today."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-time",
+      "title": "No watch",
+      "level": "A1",
+      "recording": {
+        "id": "sa-time",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "What time is it?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-kitchen",
+      "title": "Where is he?",
+      "level": "A1",
+      "recording": {
+        "id": "sa-kitchen",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My father is in the kitchen."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-table",
+      "title": "Look here",
+      "level": "A1",
+      "recording": {
+        "id": "sa-table",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Your keys are on the table."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-bread",
+      "title": "Food",
+      "level": "A1",
+      "recording": {
+        "id": "sa-bread",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We need bread and eggs."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-open",
+      "title": "Too warm",
+      "level": "A1",
+      "recording": {
+        "id": "sa-open",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Please open the window."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-seven",
+      "title": "Every morning",
+      "level": "A1",
+      "recording": {
+        "id": "sa-seven",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I get up at seven."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-car",
+      "title": "In front of the house",
+      "level": "A1",
+      "recording": {
+        "id": "sa-car",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "That's my car."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-red",
+      "title": "Nice colours",
+      "level": "A1",
+      "recording": {
+        "id": "sa-red",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "She has a red dress."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-job",
+      "title": "Work",
+      "level": "A1",
+      "recording": {
+        "id": "sa-job",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "He works in a hospital."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-sister",
+      "title": "My family",
+      "level": "A1",
+      "recording": {
+        "id": "sa-sister",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "This is my sister."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-bag",
+      "title": "My things",
+      "level": "A1",
+      "recording": {
+        "id": "sa-bag",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Where is my bag?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-shop",
+      "title": "Shopping",
+      "level": "A1",
+      "recording": {
+        "id": "sa-shop",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The shop is open today."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-much",
+      "title": "Money",
+      "level": "A1",
+      "recording": {
+        "id": "sa-much",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "How much is this hat?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-milk",
+      "title": "In the coffee",
+      "level": "A1",
+      "recording": {
+        "id": "sa-milk",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "No sugar, please."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-apples",
+      "title": "Fruit",
+      "level": "A1",
+      "recording": {
+        "id": "sa-apples",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "These apples are very good."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-water",
+      "title": "On a hot day",
+      "level": "A1",
+      "recording": {
+        "id": "sa-water",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can I have some water?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-bus",
+      "title": "On the street",
+      "level": "A1",
+      "recording": {
+        "id": "sa-bus",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bus is coming."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-late",
+      "title": "Ten past nine",
+      "level": "A1",
+      "recording": {
+        "id": "sa-late",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Sorry, I'm late."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-street",
+      "title": "My address",
+      "level": "A1",
+      "recording": {
+        "id": "sa-street",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I live in this street."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-left",
+      "title": "Which way?",
+      "level": "A1",
+      "recording": {
+        "id": "sa-left",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The station is on the left."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-tickets",
+      "title": "To the city",
+      "level": "A1",
+      "recording": {
+        "id": "sa-tickets",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Two tickets, please."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-train",
+      "title": "Travel",
+      "level": "A1",
+      "recording": {
+        "id": "sa-train",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The train leaves at ten."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-walk",
+      "title": "Every day",
+      "level": "A1",
+      "recording": {
+        "id": "sa-walk",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I walk to work."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-dog",
+      "title": "Animals",
+      "level": "A1",
+      "recording": {
+        "id": "sa-dog",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "They have a big dog."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-cat",
+      "title": "A black cat",
+      "level": "A1",
+      "recording": {
+        "id": "sa-cat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The cat is under the bed."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-like",
+      "title": "My hobby",
+      "level": "A1",
+      "recording": {
+        "id": "sa-like",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I like music."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-football",
+      "title": "After school",
+      "level": "A1",
+      "recording": {
+        "id": "sa-football",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The boys play football."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-swim",
+      "title": "In the water",
+      "level": "A1",
+      "recording": {
+        "id": "sa-swim",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can you swim?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-book",
+      "title": "A quiet evening",
+      "level": "A1",
+      "recording": {
+        "id": "sa-book",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "She is reading a book."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-tv",
+      "title": "In the evening",
+      "level": "A1",
+      "recording": {
+        "id": "sa-tv",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We watch television after dinner."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-party",
+      "title": "Your birthday",
+      "level": "A1",
+      "recording": {
+        "id": "sa-party",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I have a present for you."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-monday",
+      "title": "The week",
+      "level": "A1",
+      "recording": {
+        "id": "sa-monday",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My class is on Monday."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-teacher",
+      "title": "In class",
+      "level": "A1",
+      "recording": {
+        "id": "sa-teacher",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our teacher is very nice."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-yourname",
+      "title": "At a desk",
+      "level": "A1",
+      "recording": {
+        "id": "sa-yourname",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Please write your name here."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-again",
+      "title": "I did not hear",
+      "level": "A1",
+      "recording": {
+        "id": "sa-again",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can you say that again?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-slow",
+      "title": "Not so fast",
+      "level": "A1",
+      "recording": {
+        "id": "sa-slow",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Please speak slowly."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-doctor",
+      "title": "Not well",
+      "level": "A1",
+      "recording": {
+        "id": "sa-doctor",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I need a doctor."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-tired",
+      "title": "After work",
+      "level": "A1",
+      "recording": {
+        "id": "sa-tired",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'm very tired today."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-head",
+      "title": "In bed",
+      "level": "A1",
+      "recording": {
+        "id": "sa-head",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My head hurts."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-tablets",
+      "title": "From the doctor",
+      "level": "A1",
+      "recording": {
+        "id": "sa-tablets",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Take one tablet with water."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-home",
+      "title": "After the party",
+      "level": "A1",
+      "recording": {
+        "id": "sa-home",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Let's go home now."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-rain",
+      "title": "Bad weather",
+      "level": "A1",
+      "recording": {
+        "id": "sa-rain",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It's raining again."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-coat",
+      "title": "Going out",
+      "level": "A1",
+      "recording": {
+        "id": "sa-coat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Where's your coat?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-newshoes",
+      "title": "New clothes",
+      "level": "A1",
+      "recording": {
+        "id": "sa-newshoes",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I want new shoes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-flat",
+      "title": "My home",
+      "level": "A1",
+      "recording": {
+        "id": "sa-flat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our flat has three rooms."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-bath",
+      "title": "A small flat",
+      "level": "A1",
+      "recording": {
+        "id": "sa-bath",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bathroom is on the right."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-door",
+      "title": "Somebody is there",
+      "level": "A1",
+      "recording": {
+        "id": "sa-door",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Who is at the door?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-phone",
+      "title": "Where is it?",
+      "level": "A1",
+      "recording": {
+        "id": "sa-phone",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My phone is in my coat."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-number",
+      "title": "Call me",
+      "level": "A1",
+      "recording": {
+        "id": "sa-number",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "This is my new number."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-friend",
+      "title": "Somebody I know",
+      "level": "A1",
+      "recording": {
+        "id": "sa-friend",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My friend lives in London."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-meet",
+      "title": "Goodbye",
+      "level": "A1",
+      "recording": {
+        "id": "sa-meet",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "See you on Friday."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-married",
+      "title": "People I know",
+      "level": "A1",
+      "recording": {
+        "id": "sa-married",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Are you married?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-old",
+      "title": "How old?",
+      "level": "A1",
+      "recording": {
+        "id": "sa-old",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My daughter is six."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-soup",
+      "title": "Dinner",
+      "level": "A1",
+      "recording": {
+        "id": "sa-soup",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The soup is hot."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-fish",
+      "title": "In the restaurant",
+      "level": "A1",
+      "recording": {
+        "id": "sa-fish",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I don't eat fish."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-clean",
+      "title": "At home",
+      "level": "A1",
+      "recording": {
+        "id": "sa-clean",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The room is clean now."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-chair",
+      "title": "Sit down",
+      "level": "A1",
+      "recording": {
+        "id": "sa-chair",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Is this chair free?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-hotel",
+      "title": "On holiday",
+      "level": "A1",
+      "recording": {
+        "id": "sa-hotel",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The hotel is near the beach."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-help",
+      "title": "Too heavy",
+      "level": "A1",
+      "recording": {
+        "id": "sa-help",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can you help me, please?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-garden",
+      "title": "Outside",
+      "level": "A1",
+      "recording": {
+        "id": "sa-garden",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The children are in the garden."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sa-thanks",
+      "title": "Very kind",
+      "level": "A1",
+      "recording": {
+        "id": "sa-thanks",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Thank you for the flowers."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "picture",
+      "id": "pa-kitchen",
+      "title": "In the kitchen",
+      "level": "A1",
+      "scene": "kitchen",
+      "place": "a kitchen",
+      "shows": "There is a kitchen. A man is cooking in a big pot. He is in the middle. A girl is standing at a table on the left. She is cutting tomatoes. There is a bowl of salad on the table. A black cat is sitting on the floor. There is a window with a plant, and it is sunny.",
+      "points": [
+        "This is a kitchen.",
+        "A man is cooking.",
+        "There is a cat."
+      ],
+      "model": "This is a kitchen. A man is cooking. A girl is cutting tomatoes. There is a black cat on the floor."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-park",
+      "title": "In the park",
+      "level": "A1",
+      "scene": "park",
+      "place": "a park",
+      "shows": "There is a park. An old man is sitting on a bench under a tree. He is reading a newspaper. A woman is running with a brown dog. On the right, a boy is playing with a kite. There is some water with two ducks. The sun is shining.",
+      "points": [
+        "This is a park.",
+        "An old man is reading.",
+        "A woman is running with a dog.",
+        "There is a boy with a kite."
+      ],
+      "model": "This is a park. An old man is reading. A woman is running with a dog. There are two ducks on the water."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-market",
+      "title": "At the market",
+      "level": "A1",
+      "scene": "market",
+      "place": "a market",
+      "shows": "There is a street with a market. A man in a green shirt is selling fruit and vegetables. There are tomatoes, bananas and green apples. A woman is buying something. She has a basket in her hand. On the left there is a red bicycle. Behind the market there are houses.",
+      "points": [
+        "This is a market.",
+        "A man is selling fruit.",
+        "A woman is buying something."
+      ],
+      "model": "This is a market. A man is selling tomatoes and bananas. A woman is buying fruit. There is a red bicycle in the street."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-beach",
+      "title": "At the beach",
+      "level": "A1",
+      "scene": "beach",
+      "place": "a beach",
+      "shows": "There is a beach, and the sun is shining. An old woman with a yellow hat is reading a book. She is sitting under an umbrella. A man and a girl are making a big castle out of sand. Somebody is swimming in the sea. There is a small boat on the water.",
+      "points": [
+        "This is a beach.",
+        "A woman is reading.",
+        "A man and a girl are playing in the sand.",
+        "Somebody is swimming."
+      ],
+      "model": "This is a beach. It is sunny. There is a woman with a book. A man and a girl are playing in the sand."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-bus-stop",
+      "title": "At the bus stop",
+      "level": "A1",
+      "scene": "bus-stop",
+      "place": "a bus stop",
+      "shows": "It is raining. There is a bus stop on the left. A girl with a red bag is looking at her phone. A man in a wheelchair is next to her. He has a beard. A woman with long hair has a yellow umbrella. A red bus is coming. The driver is a woman.",
+      "points": [
+        "This is a bus stop.",
+        "It is raining.",
+        "A woman has an umbrella.",
+        "A red bus is coming."
+      ],
+      "model": "This is a bus stop. It is raining. A girl is looking at her phone. There is a woman with a yellow umbrella."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-workshop",
+      "title": "In the workshop",
+      "level": "A1",
+      "scene": "workshop",
+      "place": "a workshop",
+      "shows": "There is a room with a red bicycle in the middle. A woman with red hair is repairing it. A boy is sitting on the floor, and he has a wheel. On the right, an older man has a red cup in his hand. There are tools on the wall. On the left there is a yellow radio.",
+      "points": [
+        "There is a bicycle.",
+        "A woman is working.",
+        "There is a boy on the floor.",
+        "A man has a cup."
+      ],
+      "model": "There is a red bicycle in this room. A woman is repairing it. A boy is sitting on the floor. A man has a cup."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-classroom",
+      "title": "In the classroom",
+      "level": "A1",
+      "scene": "classroom",
+      "place": "a classroom",
+      "shows": "There is a classroom. The teacher is a man with a beard and glasses. He is standing at the board. There is a picture of a house and the sun on the board. Two children are sitting at their desks. A girl has her hand up. A boy is writing, and there is an apple on his desk.",
+      "points": [
+        "This is a classroom.",
+        "There is a teacher.",
+        "There are two children."
+      ],
+      "model": "This is a classroom. The teacher is standing at the board. There are two children. A boy is writing."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-cafe",
+      "title": "In the café",
+      "level": "A1",
+      "scene": "cafe",
+      "place": "a café",
+      "shows": "There is a café. A man in a green pullover is sitting at a table with a woman. He is drinking coffee. There is a piece of cake on the table. A waiter is bringing two cups. On the right, a woman with glasses is working on her computer. Behind her there is a big cake.",
+      "points": [
+        "This is a café.",
+        "A man is drinking coffee.",
+        "A waiter has two cups.",
+        "A woman has a computer."
+      ],
+      "model": "This is a café. A man and a woman are drinking coffee. The waiter has two cups. There is a big cake."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-living-room",
+      "title": "In the living room",
+      "level": "A1",
+      "scene": "living-room",
+      "place": "a living room",
+      "shows": "There is a living room. A man with a beard is sitting on a sofa. He has a baby in his arms. A girl is sitting on the floor. She is playing with blocks. On the right, an old woman is playing the guitar. A brown dog is sleeping on the floor. There is a picture on the wall.",
+      "points": [
+        "This is a living room.",
+        "A man has a baby.",
+        "A girl is playing.",
+        "There is a dog."
+      ],
+      "model": "This is a living room. A man is sitting with a baby. A girl is playing on the floor. There is a brown dog."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-garden",
+      "title": "In the garden",
+      "level": "A1",
+      "scene": "garden",
+      "place": "a garden",
+      "shows": "There is a garden with a house on the left. An old man is putting flowers in the ground. A girl in a red skirt is giving them water. On the right there is a big apple tree. Somebody in a pink shirt is standing on a ladder. There are a lot of apples in a basket.",
+      "points": [
+        "This is a garden.",
+        "An old man is working.",
+        "There are flowers.",
+        "There is an apple tree."
+      ],
+      "model": "This is a garden. An old man is planting flowers. A girl is giving them water. There are red apples on the tree."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-playground",
+      "title": "At the playground",
+      "level": "A1",
+      "scene": "playground",
+      "place": "a playground",
+      "shows": "There is a playground with trees behind it. A girl with red hair is sitting on a swing. A man with a red cap is pushing her. On the right, a boy is coming down a yellow slide. His arms are up. There is a red ball on the ground. The sun is shining.",
+      "points": [
+        "Two children are playing.",
+        "There is a man.",
+        "There is a ball.",
+        "It is sunny."
+      ],
+      "model": "Two children are playing. A man is helping the girl. There is a red ball. It is a sunny day."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-library",
+      "title": "In the library",
+      "level": "A1",
+      "scene": "library",
+      "place": "a library",
+      "shows": "There is a room with a lot of books. A woman with a red headscarf is standing on a small ladder. She is putting a book on the shelf. On the left, a boy is carrying six books. On the right, a woman with long hair is sitting in a big chair. She is reading. There is a window and a plant.",
+      "points": [
+        "This is a library.",
+        "There are a lot of books.",
+        "A boy has some books.",
+        "A woman is reading."
+      ],
+      "model": "This is a library. There are a lot of books. A boy is carrying six books. A woman is reading in a chair."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-station",
+      "title": "At the station",
+      "level": "A1",
+      "scene": "station",
+      "place": "a train station",
+      "shows": "There is a long train at a station. A man with a beard is waving to a girl. She is on the train, and she is waving too. On the right, a man is running with a red suitcase. On the left, a woman is sitting and eating a sandwich. There is a big clock. It is four o'clock.",
+      "points": [
+        "This is a station.",
+        "There is a train.",
+        "A man is running.",
+        "A woman is eating."
+      ],
+      "model": "This is a station. There is a long train. A man is running with a suitcase. A woman is eating a sandwich."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-snow",
+      "title": "A cold day",
+      "level": "A1",
+      "scene": "snow",
+      "place": "a street in winter",
+      "shows": "It is winter, and it is snowing. There are two houses. Two children are making a snowman. He has a black hat and a red scarf, and his nose is a carrot. On the left, somebody with a warm hat is moving the snow away from a house. There is a black cat at a window on the right.",
+      "points": [
+        "It is winter.",
+        "It is snowing.",
+        "There are two children.",
+        "There is a snowman."
+      ],
+      "model": "It is winter, and it is cold. Two children are making a snowman. He has a black hat. There is a cat at the window."
+    },
+    {
+      "kind": "picture",
+      "id": "pa-painting",
+      "title": "A new colour",
+      "level": "A1",
+      "scene": "painting",
+      "place": "a room",
+      "shows": "There is a room with yellow paint on the wall. A man and a woman are painting it. The man has white clothes and a cap. The woman is standing on a ladder. A girl is sitting on the floor and eating pizza. On the left there are two big boxes with a plant on top.",
+      "points": [
+        "There is a man and a woman.",
+        "They are painting.",
+        "The colour is yellow.",
+        "A girl is eating."
+      ],
+      "model": "A man and a woman are painting a room. The colour is yellow. A girl is eating pizza. There are two big boxes."
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-dinner",
+      "title": "In the kitchen",
+      "level": "A1",
+      "recording": {
+        "id": "ca-dinner",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "What do you want for dinner?"
+          },
+          {
+            "by": 1,
+            "text": "Can we have soup?"
+          },
+          {
+            "by": 0,
+            "text": "Yes, but we have no vegetables."
+          },
+          {
+            "by": 1,
+            "text": "That's OK. We can make it with fish."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-dinner-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What do they make the soup with?"
+              }
+            ]
+          },
+          "accept": [
+            "fish",
+            "with fish",
+            "some fish",
+            "fish soup"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-train",
+      "title": "At the station",
+      "level": "A1",
+      "recording": {
+        "id": "ca-train",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Excuse me. Is this the train to London?"
+          },
+          {
+            "by": 1,
+            "text": "No, it isn't. This train goes to Oxford."
+          },
+          {
+            "by": 0,
+            "text": "Oh! And where is my train?"
+          },
+          {
+            "by": 1,
+            "text": "You need platform nine. It's over there."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-train-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Which platform does the man need?"
+              }
+            ]
+          },
+          "accept": [
+            "nine",
+            "platform nine",
+            "number nine"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-bag",
+      "title": "A new bag",
+      "level": "A1",
+      "recording": {
+        "id": "ca-bag",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "That's a nice bag! Is it new?"
+          },
+          {
+            "by": 1,
+            "text": "Yes, it is. It's a present."
+          },
+          {
+            "by": 0,
+            "text": "Is it from your wife?"
+          },
+          {
+            "by": 1,
+            "text": "No, it's from my neighbour."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-bag-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Who is the present from?"
+              }
+            ]
+          },
+          "accept": [
+            "his neighbour",
+            "my neighbour",
+            "a neighbour",
+            "the man next door",
+            "the woman next door"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-keys",
+      "title": "On the way out",
+      "level": "A1",
+      "recording": {
+        "id": "ca-keys",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Where are my keys?"
+          },
+          {
+            "by": 1,
+            "text": "Are they in your coat?"
+          },
+          {
+            "by": 0,
+            "text": "No, and they're not on the table."
+          },
+          {
+            "by": 1,
+            "text": "Look! They're in your shoe."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-keys-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where are the keys?"
+              }
+            ]
+          },
+          "accept": [
+            "in his shoe",
+            "in the shoe",
+            "in a shoe",
+            "in his shoes",
+            "in your shoe"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-work",
+      "title": "Every morning",
+      "level": "A1",
+      "recording": {
+        "id": "ca-work",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "How do you go to work?"
+          },
+          {
+            "by": 1,
+            "text": "In winter I take the bus."
+          },
+          {
+            "by": 0,
+            "text": "And in summer?"
+          },
+          {
+            "by": 1,
+            "text": "In summer I go by boat. It's slow, but I like it."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-work-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "How does the man go to work in summer?"
+              }
+            ]
+          },
+          "accept": [
+            "by boat",
+            "he takes a boat",
+            "with a boat",
+            "on a boat",
+            "by ship"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-coffee",
+      "title": "At the café",
+      "level": "A1",
+      "recording": {
+        "id": "ca-coffee",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hello. Can I have a coffee, please?"
+          },
+          {
+            "by": 1,
+            "text": "Yes. Do you want milk or sugar?"
+          },
+          {
+            "by": 0,
+            "text": "No, thank you. But do you have honey?"
+          },
+          {
+            "by": 1,
+            "text": "Yes, we do. Here you are."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-coffee-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the man want in his coffee?"
+              }
+            ]
+          },
+          "accept": [
+            "honey",
+            "some honey",
+            "a bit of honey"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-monday",
+      "title": "A free day",
+      "level": "A1",
+      "recording": {
+        "id": "ca-monday",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Do you work on Mondays?"
+          },
+          {
+            "by": 1,
+            "text": "No, I don't. I work at the weekend."
+          },
+          {
+            "by": 0,
+            "text": "And what do you do on Mondays?"
+          },
+          {
+            "by": 1,
+            "text": "I go to the cinema. It's very quiet then."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-monday-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the man do on Mondays?"
+              }
+            ]
+          },
+          "accept": [
+            "he goes to the cinema",
+            "he watches a film",
+            "he watches films",
+            "he sees a film",
+            "he goes to the movies",
+            "he watches a movie",
+            "he watches movies"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-garage",
+      "title": "On the phone",
+      "level": "A1",
+      "recording": {
+        "id": "ca-garage",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hello. Your car is ready."
+          },
+          {
+            "by": 1,
+            "text": "Great! Can I come at five?"
+          },
+          {
+            "by": 0,
+            "text": "Sorry, no. We close at three today."
+          },
+          {
+            "by": 1,
+            "text": "OK. I can come now."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-garage-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What time does the garage close today?"
+              }
+            ]
+          },
+          "accept": [
+            "three",
+            "three o'clock",
+            "at three",
+            "three pm",
+            "three in the afternoon"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-flat",
+      "title": "The new flat",
+      "level": "A1",
+      "recording": {
+        "id": "ca-flat",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I like your new flat!"
+          },
+          {
+            "by": 1,
+            "text": "Thank you. It's not big, but it's very quiet."
+          },
+          {
+            "by": 0,
+            "text": "And the kitchen is nice."
+          },
+          {
+            "by": 1,
+            "text": "Yes, but it has no window."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-flat-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What is the problem with the kitchen?"
+              }
+            ]
+          },
+          "accept": [
+            "it has no window",
+            "there is no window",
+            "no windows",
+            "there isn't a window",
+            "it doesn't have a window",
+            "without a window",
+            "it hasn't got a window"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-doctor",
+      "title": "At the doctor's",
+      "level": "A1",
+      "recording": {
+        "id": "ca-doctor",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Good morning. How can I help you?"
+          },
+          {
+            "by": 1,
+            "text": "I'm not well. My ear hurts."
+          },
+          {
+            "by": 0,
+            "text": "Do you have a cold too?"
+          },
+          {
+            "by": 1,
+            "text": "No, I don't."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-doctor-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What is wrong with the man?"
+              }
+            ]
+          },
+          "accept": [
+            "his ear hurts",
+            "ear",
+            "his ears hurt",
+            "he has earache",
+            "he has an earache",
+            "he has ear pain",
+            "he has pain in his ear",
+            "he has a bad ear",
+            "he has an ear problem",
+            "he has a problem with his ear"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-class",
+      "title": "At break time",
+      "level": "A1",
+      "recording": {
+        "id": "ca-class",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hi! Are you new in this class?"
+          },
+          {
+            "by": 1,
+            "text": "Yes. This is my first day."
+          },
+          {
+            "by": 0,
+            "text": "Where are you from?"
+          },
+          {
+            "by": 1,
+            "text": "I'm from Peru. And you?"
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-class-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where does the woman come from?"
+              }
+            ]
+          },
+          "accept": [
+            "Peru",
+            "she is from Peru"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-pears",
+      "title": "At the market",
+      "level": "A1",
+      "recording": {
+        "id": "ca-pears",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "How much are the apples?"
+          },
+          {
+            "by": 1,
+            "text": "They're two pounds a bag."
+          },
+          {
+            "by": 0,
+            "text": "And the pears?"
+          },
+          {
+            "by": 1,
+            "text": "The pears are free today. They're a bit old."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-pears-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "How much are the pears?"
+              }
+            ]
+          },
+          "accept": [
+            "free",
+            "they are free",
+            "nothing",
+            "they cost nothing",
+            "no money",
+            "zero",
+            "zero pounds"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-party",
+      "title": "Before the party",
+      "level": "A1",
+      "recording": {
+        "id": "ca-party",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can I bring a cake tonight?"
+          },
+          {
+            "by": 1,
+            "text": "No, thank you. We have two cakes."
+          },
+          {
+            "by": 0,
+            "text": "Do you want some drinks?"
+          },
+          {
+            "by": 1,
+            "text": "No, but please bring a chair. We only have six."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-party-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the woman want the man to bring?"
+              }
+            ]
+          },
+          "accept": [
+            "a chair",
+            "one chair",
+            "chairs",
+            "his chair",
+            "something to sit on"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-photo",
+      "title": "An old photo",
+      "level": "A1",
+      "recording": {
+        "id": "ca-photo",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Is this your family?"
+          },
+          {
+            "by": 1,
+            "text": "Yes. This is my mother, and this is my father."
+          },
+          {
+            "by": 0,
+            "text": "And who is the man with the hat?"
+          },
+          {
+            "by": 1,
+            "text": "That's my uncle. He's a singer."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-photo-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What is the uncle's job?"
+              }
+            ]
+          },
+          "accept": [
+            "singer",
+            "he sings",
+            "he is a singer",
+            "he sings songs"
+          ],
+          "not": [
+            "finger"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ca-cat",
+      "title": "At the door",
+      "level": "A1",
+      "recording": {
+        "id": "ca-cat",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hello. Is this your cat?"
+          },
+          {
+            "by": 1,
+            "text": "No, it isn't. My cat is white."
+          },
+          {
+            "by": 0,
+            "text": "Oh. It's in my bathroom, and it's sleeping."
+          },
+          {
+            "by": 1,
+            "text": "I think it's from number ten."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ca-cat-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where is the cat sleeping?"
+              }
+            ]
+          },
+          "accept": [
+            "in her bathroom",
+            "in the bathroom",
+            "in the woman's bathroom",
+            "in the bath"
+          ]
+        }
+      ]
+    }
+  ]
+}

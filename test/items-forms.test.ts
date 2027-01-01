@@ -9,11 +9,13 @@ import { KINDS, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
 import { FRONTS, isBanked, mockNameOf } from '../src/app/items/names.ts';
 import { KIND_IDS, SCENES, type Item, type Kind } from '../src/app/items/types.ts';
 import { hasSaidMix, turnsOf } from '../src/app/items/say.ts';
+import { headOf, nounOf } from '../src/app/items/story.ts';
 import { WHOLE } from '../src/app/lib/phases.ts';
 import { allFour, isHere, missing, notHere } from '../src/app/lib/skills.ts';
 import type { Exam } from '../src/app/lib/types.ts';
 import { banked } from './fixture/bank.ts';
 import { DRAWINGS } from '../src/app/ui/scenes/index.ts';
+import { homelyA1 } from './fixture/pte-home-a1.ts';
 import { homelyA2 } from './fixture/pte-home-a2.ts';
 import { homely } from './fixture/pte-home-b1.ts';
 
@@ -105,8 +107,25 @@ describe('PTE Home A2', () => {
   });
 });
 
+describe('PTE Home A1', () => {
+  const H = { id: 'pte-home-a1' }, form = formOf(H), all = homelyA1().bank, file = (l: string) => (JSON.parse(readFileSync(new URL(`../content/pte-home-${l}.json`, import.meta.url), 'utf8')) as { bank: Item[] }).bank, real = file('a1');
+  it('has three kinds, and one time of the test itself', () => {
+    expect(Object.keys(form.kinds).map(k => [k, placeOf(form, k as Kind).official, often(placeOf(form, k as Kind)), placeOf(form, k as Kind).ours])).toEqual([['repeat', 'Repeat Sentence', '22 times', ['speak', 'look']], ['picture', 'Describe Image', '5 times', ['speak']], ['hear-answer', 'Conversation: Listen and Answer', '5 times', ['speak', 'look']]]); expect(skillsOfBank({ ...H, bank: all })).toEqual(['speaking', 'listening']); expect(form.easy).toBe(true);
+  });
+  it('is checked by its own rules: two people, and one question', () => {
+    const says = (x: object) => checkItems({ ...homelyA1(), ...('bank' in x && { course: undefined }), ...x }).join('\n'), talk = all.find(i => i.kind === 'hear-answer')!, pic = all.find(i => i.kind === 'picture')!; if (talk.kind !== 'hear-answer' || pic.kind !== 'picture') throw new Error();
+    expect(says({})).toBe(''); const as = (x: object) => says({ bank: [{ ...talk, ...x }] }), { recording: r } = talk; expect(as({})).toBe(''); expect(as({ asks: [...talk.asks, ...talk.asks] })).toContain('questions'); expect(as({ recording: { ...r, speakers: [{ sex: 'f' }, { sex: 'f' }] } })).toContain('a woman and a man talk here'); expect(as({ recording: { ...r, speakers: [{ sex: 'f' }], turns: [{ by: 0, text: r.turns.map(t => t.text).join(' ') }] } })).toContain('a woman and a man talk here');
+    const draw = (model: string) => says({ bank: [{ ...pic, model }] }); expect(draw(pic.model.replace('There is a test here. ', 'This is a test for us. '))).toContain('“There is”'); expect(draw('There is a man here, and he is reading all of the long words.')).toContain('sentences in the model');
+  });
+  it('has each drawing once, four voices, and nothing that is at another level too', () => {
+    expect(real.flatMap(i => (i.kind === 'picture' ? [i.scene] : [])).sort()).toEqual([...SCENES].sort()); const said = (b: Item[]) => b.flatMap(i => ('recording' in i ? i.recording.turns.map(t => t.text.toLowerCase()) : 'model' in i ? [i.model] : [])), others = ['a2', 'b1'].flatMap(file), before = new Set(said(others)), ids = new Set(others.map(i => i.id)); expect(said(real).filter(x => before.has(x))).toEqual([]); expect(real.filter(i => ids.has(i.id))).toEqual([]);
+    const { casts } = JSON.parse(readFileSync(new URL('../scripts/audio-pte-home-a1.json', import.meta.url), 'utf8')) as { casts: Record<string, string[]> }; for (const i of real) if (i.kind === 'hear-answer') expect(new Set([...casts[i.id]!, ...casts[`${i.id}-1`]!]).size, `${i.id}: three people, three voices`).toBe(3);
+  });
+  it('calls two people a conversation, and one question by its name', () => { const one = all.find(i => i.kind === 'hear-answer')!, three = homely().bank.find(i => i.kind === 'hear-answer')!; if (one.kind !== 'hear-answer' || three.kind !== 'hear-answer') throw new Error(); expect([nounOf(one), nounOf(three), headOf(one, 0), headOf(three, 1)]).toEqual(['conversation', 'story', 'The question', 'Question 2 of 3']); });
+});
+
 describe('the easy words of the pages', () => {
-  const src = readFileSync(new URL('../src/app/items/easy.ts', import.meta.url), 'utf8'), kinds = ['repeat', 'picture', 'retell'] as const, all = [...kinds.flatMap(k => [...easyHow(k)!, easyDo(k)!, easyDoor(k)!]), ...Object.values(EASY).flatMap(x => (typeof x === 'string' ? [x] : Object.values(x))), easyMock('25'), easyTimes('25 seconds', '40 seconds', false, { prepare: true, speak: true })];
+  const src = readFileSync(new URL('../src/app/items/easy.ts', import.meta.url), 'utf8'), kinds = ['repeat', 'picture', 'retell', 'hear-answer'] as const, all = [...kinds.flatMap(k => [...easyHow(k)!, easyDo(k)!, easyDoor(k)!]), ...Object.values(EASY).flatMap(x => (typeof x === 'string' ? [x] : Object.values(x))), easyMock('25'), easyTimes('25 seconds', '40 seconds', false, { prepare: true, speak: true })];
   it('have short sentences', () => { for (const s of all.flatMap(x => x.split(/(?<=[.?!]) /))) expect(s.split(' ').length, s).toBeLessThanOrEqual(17); expect(src).not.toMatch(/judge how|experimental|publish|afterwards|once\b/i); });
   it('give the times, and say whose they are', () => {
     expect(easyTimes('', '15 seconds', false, { prepare: false, speak: true })).toBe('You have 15 seconds to speak. We chose the time. Pearson does not say how long it is in the test. The microphone starts by itself.');

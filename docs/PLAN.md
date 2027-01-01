@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A1, A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -239,6 +239,16 @@ Checked on 31 December 2026 on [Pearson's page about A2](https://www.pearsonpte.
 - Who it is for: GOV.UK asks for A2 or higher, in speaking and listening, from a partner or a parent with a family visa who passed A1 before and wants to stay after two and a half years. The page about the exam says that first, and Home says it in place of the card about settling. It says too that A2 is not enough to settle.
 - **The pages speak in easy words** for an exam with `easy` in `src/app/items/forms.ts`. Only what was too hard has a second text, in `src/app/items/easy.ts`. The exercises have the same names, and the code is the same.
 - PTE Home is one entry in the list, with a button for each level, as Skills for English has. Each level has its own practice, exam date and sounds.
+
+## The exam: PTE Home A1
+
+Checked on 31 December 2026 on [Pearson's page about A1](https://www.pearsonpte.com/pte-home/pte-home-a1/) and in the same specification, and who needs it on 1 January 2027 on GOV.UK, for a [family visa](https://www.gov.uk/uk-family-visa/knowledge-of-english), a [sportsperson](https://www.gov.uk/sportsperson-visa/knowledge-of-english) and a [representative of an overseas business](https://www.gov.uk/representative-overseas-business/knowledge-of-english).
+
+- 22 minutes on the page (the specification says 17), and three types: Repeat Sentence (22; the specification says 20 to 23), Describe Image (5; 4 or 5), and Conversation: Listen and Answer (5; 4 or 5). Two people talk, and then there is **one** question, which is heard and answered aloud.
+- The 25 seconds to get ready for a picture are on the page. All other times are ours, and they are those of B1: 15 seconds for a sentence, 40 for a picture, 10 for an answer.
+- The mock exam has 22 sentences, 5 pictures and 5 conversations. With our times it takes about 16 minutes, and the page before it says why that is less than 22.
+- A conversation is a `hear-answer` like a story at B1, with two people and one question. The page then says “conversation” and “The question” (`nounOf` and `headOf` in `src/app/items/story.ts`).
+- Who it is for: the first visa of a partner or a parent. The page about the exam also names the two other visas, and says that A1 is not enough to stay longer after two and a half years, or to settle.
 
 ## The exam: LanguageCert Academic SELT
 

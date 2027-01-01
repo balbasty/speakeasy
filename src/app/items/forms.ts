@@ -59,6 +59,15 @@ const HOME_B1: Form = {
     'hear-answer': { ...place('Story: Listen and Answer', 'speaking-listening', LS, LS, spoken(0, 10), [4, 5], 5, 3), story: true, ours: ['speak', 'look'] }, // the 10 seconds are those of the short questions in PTE Academic
   },
 };
+/** The same for A1: two people talk, and then there is one question. The time to get ready for a picture stands on its page. */
+const HOME_A1: Form = {
+  tests: ['speaking', 'listening'], sections: FRONTS['pte-home-a1']!.sections.map(s => s.id), score: 'a test result', easy: true,
+  kinds: {
+    repeat: { ...place('Repeat Sentence', 'speaking-listening', LS, LS, spoken(0, 15), [22, 22], 22, 3), ours: ['speak', 'look'] },
+    picture: { ...place('Describe Image', 'speaking-listening', S, S, spoken(25, 40), [5, 5], 5), ours: ['speak'] },
+    'hear-answer': { ...place('Conversation: Listen and Answer', 'speaking-listening', LS, LS, spoken(0, 10), [5, 5], 5, 3), ours: ['speak', 'look'] },
+  },
+};
 /** The same for A2. Its page has no time at all, and speaks of a story under the name “Conversation: Listen and Answer”. Its specification says that it is a story to tell again, and that there is no conversation. So all times are ours: those of B1. */
 const HOME_A2: Form = {
   tests: ['speaking', 'listening'], sections: FRONTS['pte-home-a2']!.sections.map(s => s.id), score: 'a test result', easy: true,
@@ -68,7 +77,7 @@ const HOME_A2: Form = {
     retell: { ...place('Retell Story', 'speaking-listening', LS, LS, spoken(10, 30), [4, 5], 5, 3), story: true, ours: ['prepare', 'speak', 'look'] },
   },
 };
-export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC, 'pte-home-b1': HOME_B1, 'pte-home-a2': HOME_A2 };
+export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC, 'pte-home-b1': HOME_B1, 'pte-home-a1': HOME_A1, 'pte-home-a2': HOME_A2 };
 /** Only for an exam with a bank. Nothing falls back on another test: its times would look like facts. */
 export const formOf = ({ id }: { id: string }): Form => { const f = Object.hasOwn(FORMS, id) ? FORMS[id] : undefined; if (!f) throw new Error(`“${id}” is not an exam of many short items`); return f; };
 /** What the test does with a kind that it has. */

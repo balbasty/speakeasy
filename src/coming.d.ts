@@ -7,6 +7,10 @@ declare module '#content/pte-academic' {
   const exam: unknown;
   export default exam;
 }
+declare module '#content/pte-home-a1' {
+  const exam: unknown;
+  export default exam;
+}
 declare module '#content/pte-home-a2' {
   const exam: unknown;
   export default exam;
