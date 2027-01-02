@@ -4,7 +4,7 @@ import { usualOf, type Person } from '../lib/people.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Icon, Message, upper } from '../ui/bits.tsx';
-import { ANY, OFFERS, choiceFor, folderOf, peopleFor, saveVoice, useVoice } from './voice.ts';
+import { ANY, OFFERS, choiceFor, peopleFor, saveVoice, useVoice, voicesOf } from './voice.ts';
 
 const inMB = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 const TITLE = 'The examiner’s voice', SURPRISE = 'Surprise me';
@@ -29,7 +29,7 @@ function Voices({ exam }: { exam: ExamId }) {
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   const choose = (id: string) => setLost(!saveVoice(id, exam)), busy = heard.sound === 'loading' || heard.sound === 'playing';
   /** From that person's sounds only: nobody else may speak in their place here. */
-  const listen = (id: string) => { player.stop(); if (busy && heard.id === id) return; who.current = id; player.use([{ folder: folderOf(exam, id) }]); void player.play(offer.sample); };
+  const listen = (id: string) => { player.stop(); if (busy && heard.id === id) return; who.current = id; player.use(voicesOf(exam, id).slice(0, 1)); void player.play(offer.sample); };
   const size = (p: Person) => offer.people[p.id]?.size ?? 0, stateOf = (p: Person) => sets[others.indexOf(p)] ?? null;
   const about = (p: Person) => `${upper(p.accent)}.${p === usual ? ' The usual voice.' : stateOf(p)?.state === 'done' ? ' On this device.' : ` ${inMB(size(p))}.`}`;
   const of = people.find(p => p.id === heard.id), trouble = heard.sound === 'missing' ? `${of?.label ?? 'This voice'} could not be loaded. Check your connection, then try again.` : heard.sound === 'blocked' ? 'Your browser did not start the sound. Tap again.' : '';

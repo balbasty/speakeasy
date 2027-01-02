@@ -27,7 +27,7 @@ const whole = (r) => { const sounds = r.own?.pack?.sounds, g = sounds && gaps(r,
 if (what === 'get') {
   // If some cannot be had, this still succeeds: the app matters more than its other voices.
   try {
-    const got = await getPacks(people, pinsOf(chosen), { copies: args.packs, log: console.log }), from = Object.entries(got.fetched).map(([name, n]) => `${mb(n)} from ${name}`).join(', ') || 'nothing had to be fetched';
+    const got = await getPacks(people, pinsOf(all).filter((p) => chosen.some((r) => r.name === p.name)), { copies: args.packs, log: console.log }), from = Object.entries(got.fetched).map(([name, n]) => `${mb(n)} from ${name}`).join(', ') || 'nothing had to be fetched';
     console.log(`Getting the voices took ${Math.round((Date.now() - begun) / 1000)} s: ${from}.\n${summary(got)}`);
   } catch (e) { console.error('Getting the voices failed. The build goes on without them.', e); }
   process.exit(0); // a connection that hangs must not hold up the build

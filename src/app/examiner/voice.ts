@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { quietly } from '../../untrusted.ts';
+import { bundleAt, groupOf } from '../lib/bundle.js';
 import { soundsOf } from '../lib/exams.ts';
 import { chosenVoice, isHere, lookAtExtras, packOf, saving } from '../lib/offline.ts';
 import { PEOPLE, usualOf, type Person } from '../lib/people.ts';
@@ -9,8 +10,8 @@ import type { ExamId } from '../lib/types.ts';
 
 /** Who speaks as the examiner. The words of the exam stay the same. Each exam has its usual person, who is always there, and others for those exams whose sounds have been made: the build looks for them. */
 
-/** `people`: the bytes of each one's sounds, and the lines that keep the usual sound, such as those of a partner. `sample`: the line to try a voice with. */
-export type Offers = Record<ExamId, { sample: string; people: Record<string, { size: number; usual: string[] }> }>;
+/** `people`: the bytes of each one's sounds, and the lines that keep the usual sound, such as those of a partner. `sample`: the line to try a voice with. `families`, `mark`: which lines are in one file, and where: see lib/bundle.js. The dev server has single files. */
+export type Offers = Record<ExamId, { sample: string; families?: string[]; people: Record<string, { size: number; usual: string[]; mark?: string | undefined }> }>;
 declare const __PACKS__: Offers | undefined;
 export const OFFERS: Offers = typeof __PACKS__ === 'object' ? __PACKS__ : {};
 /** Everybody who can be the examiner in an exam, the usual person first. Nobody at all where there is no choice. */
@@ -55,8 +56,8 @@ export function followVoice(exam: ExamId | null): () => void {
 
 /** Where the sounds of a person are. The usual ones come last, for a line that the person does not say, and for a sound that is missing. */
 export function voicesOf(exam: ExamId, person: string, offers = OFFERS): Voice[] {
-  const usual = { folder: soundsOf({ id: exam }) }, own = person !== usualOf(exam).id && Object.hasOwn(offers, exam) && Object.hasOwn(offers[exam]!.people, person) ? offers[exam]!.people[person]! : null;
-  return own ? [{ folder: folderOf(exam, person), without: new Set(own.usual) }, usual] : [usual];
+  const usual = { folder: soundsOf({ id: exam }) }, own = person !== usualOf(exam).id && Object.hasOwn(offers, exam) && Object.hasOwn(offers[exam]!.people, person) ? offers[exam]!.people[person]! : null, { mark } = own ?? {}, families = offers[exam]?.families ?? [];
+  return own ? [{ folder: folderOf(exam, person), without: new Set(own.usual), ...(mark && { bundle: (id: string) => `./${bundleAt(exam, person, mark, groupOf(id, families))}` }) }, usual] : [usual];
 }
 export const folderOf = (exam: ExamId, person: string): string => (person === usualOf(exam).id ? soundsOf({ id: exam }) : `./audio/people/${person}/${exam}/`);
 

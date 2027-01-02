@@ -5,14 +5,17 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Person } from '../src/app/lib/people.ts';
 import type { Exam } from '../src/app/lib/types.ts';
+import { cutter } from '../src/app/lib/bundle.js';
+import { linesOf } from '../src/app/lib/types.ts';
 import { othersOf, outdated, ownFile, personClips, type Known, type Manifest, type Own, type Pack } from './audio-lines.ts';
+import { bundlesOf, familiesOf, largest } from './bundles.ts';
 import { RULES } from './check-exam.ts';
 import { download, NoFile, type Host, type How } from './download.ts';
 import { packName, print } from './worker.ts';
 
 export const FOLDER = 'public/audio/people', RELEASE = /^voices-[1-9]\d{0,3}$/;
-/** The live site still serves the sounds of the last version, each in a file of its own. A release never changes. */
-export const SITE = (exam: string, person: string, line: string) => `https://speakeazy.pages.dev/audio/people/${person}/${exam}/${line}.mp3`;
+/** The live site still serves the sounds of the last version, many in each file. The address is the same as today's for as long as neither the sounds nor the lines of the exam have changed. A release never changes. */
+export const SITE = (file: string) => `https://speakeazy.pages.dev/${file}`;
 export const RELEASED = (release: string, file: string) => `https://github.com/balbasty/speakeasy/releases/download/${release}/${file}`;
 /** The whole step may take this long, for about 330 MB. It comes after the models, and Cloudflare ends a build after 20 minutes. */
 export const LIMIT = 180_000;
@@ -44,11 +47,11 @@ export function unfit(r: Role, sounds: Known): string | null {
 }
 /**
  * Which of these the site has room for. Cloudflare refuses a site with too many files, and then nothing at all is published, so whoever comes last here stays away: first everybody's
- * place in src/people.json counts, and then the exam's place in RULES. So each exam keeps some people, and the same ones each time.
+ * place in src/people.json counts, and then the exam's place in RULES. So each exam keeps some people, and the same ones each time. `files`: how many somebody's sounds are on the site.
  */
-export function fitting<T extends { exam: string; person: string; sounds: Known }>(all: readonly T[], room: number, people: readonly string[] = (read('src/people.json') as Person[]).map(p => p.id), exams: readonly string[] = Object.keys(RULES)): Set<T> {
+export function fitting<T extends { exam: string; person: string; files: number }>(all: readonly T[], room: number, people: readonly string[] = (read('src/people.json') as Person[]).map(p => p.id), exams: readonly string[] = Object.keys(RULES)): Set<T> {
   const place = (p: T) => people.indexOf(p.person) * exams.length + exams.indexOf(p.exam), fit = new Set<T>(); let left = room;
-  for (const p of [...all].sort((a, b) => place(a) - place(b))) { left -= Object.keys(p.sounds).length; if (left < 0) break; fit.add(p); }
+  for (const p of [...all].sort((a, b) => place(a) - place(b))) { left -= p.files; if (left < 0) break; fit.add(p); }
   return fit;
 }
 /** Whether no release has this name yet. Throws if GitHub does not say so clearly: it would be a pity to find out after hours. */
@@ -91,8 +94,15 @@ export function oddPack(p: Pack): string[] {
 
 /* ---------- Getting them for the site ---------- */
 
-export interface Pin { name: string; id: string; person: string; pack: Pack }
-export const pinsOf = (all: readonly Role[]): Pin[] => all.flatMap(({ name, id, person, own }) => (own?.pack ? [{ name, id, person: person.id, pack: own.pack }] : []));
+/** `files`: the lines in each file of the live site. */
+export interface Pin { name: string; id: string; person: string; pack: Pack; files: Record<string, string[]> }
+/** The lines of an exam in their order, and which of them are in one file, for everybody in it. */
+export const layoutOf = (exam: Exam, all: readonly Known[]) => { const order = linesOf(exam).map(l => l.id); return { order, families: familiesOf(largest(order, all)) }; };
+export const pinsOf = (all: readonly Role[]): Pin[] => {
+  const packs = all.flatMap(r => (r.own?.pack ? [{ r, pack: r.own.pack, now: current(r, r.own.pack.sounds) }] : [])), layouts = new Map<string, ReturnType<typeof layoutOf>>();
+  for (const { r } of packs) if (!layouts.has(r.id)) layouts.set(r.id, layoutOf(r.exam, packs.filter(p => p.r.id === r.id).map(p => p.now)));
+  return packs.map(({ r, pack, now }) => { const { order, families } = layouts.get(r.id)!; return { name: r.name, id: r.id, person: r.person.id, pack, files: bundlesOf(r.id, r.person.id, order, families, now).files }; });
+};
 /** Puts the sounds of a person in their folder, all at once: nobody ever finds a part of them. */
 export function put(root: string, { id, person }: Pick<Pin, 'id' | 'person'>, sounds: Record<string, Uint8Array>) {
   const next = join(`${root}.new`, `${id}-${person}`), folder = join(root, person, id);
@@ -103,7 +113,7 @@ export function put(root: string, { id, person }: Pick<Pin, 'id' | 'person'>, so
 /** `here`: whose sounds are in the folder, as pinned. `other`: whose folder has other sounds, which nobody touches: they may be somebody's work. `away`: whose sounds cannot be had, and why. */
 export interface Got { here: string[]; other: string[]; away: Record<string, string>; fetched: Record<string, number> }
 type Options = { /** A folder with the files of a release. */ copies?: string; /** Without the live site. */ released?: boolean } & Pick<How, 'get' | 'wait' | 'now' | 'log'>;
-/** Gets the sounds that are not in `root` yet: from the release, 42 files at most, and what it does not give from the live site, line by line. All sounds of a person, or none. */
+/** Gets the sounds that are not in `root` yet: from the release, 42 files at most, and what it does not give from the live site, which has them in other files. All sounds of a person, or none. */
 export async function getPacks(root: string, pins: readonly Pin[], { copies, released, now = Date.now, log = () => {}, ...how }: Options = {}): Promise<Got> {
   const until = now() + LIMIT, got: Got = { here: [], other: [], away: {}, fetched: {} }, whys = new Map<string, string[]>(), left: Pin[] = [];
   const release: Host = { name: 'Our release', waits: [1, 3], patience: 30, lives: 4 }, site: Host = { name: 'Our site', waits: [1], patience: 15, lives: 4 }; // one slow file says nothing about the next
@@ -125,7 +135,11 @@ export async function getPacks(root: string, pins: readonly Pin[], { copies, rel
     for (const p of left) {
       if (!released) try {
         const sounds: Record<string, Uint8Array> = {}; let failed: unknown;
-        await each(order(p.pack.sounds), 8, async line => { if (failed) return; const [size, mark] = p.pack.sounds[line]!; try { sounds[line] = await download(site, SITE(p.id, p.person, line), { ...how_, ok: b => b.length === size && print(b) === mark }); count(site, size); } catch (e) { failed ??= e; } });
+        await each(Object.entries(p.files), 8, async ([file, lines]) => {
+          if (failed) return;
+          const ok = (b: Uint8Array) => { const got: Record<string, Uint8Array> = {}; try { cutter((id, s) => { got[id] = s; })(b); } catch { return false; } if (!lines.every(l => got[l] && print(got[l]) === p.pack.sounds[l]![1])) return false; for (const l of lines) sounds[l] = got[l]!; return true; };
+          try { count(site, (await download(site, SITE(file), { ...how_, ok })).length); } catch (e) { failed ??= e; }
+        });
         if (failed) throw failed;
         if (!unpacked(Buffer.concat(order(sounds as never).map(l => sounds[l]!)), p.pack)) throw new NoFile('not the expected sounds');
         put(root, p, sounds); got.here.push(p.name); continue;

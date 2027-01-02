@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
@@ -13,7 +14,8 @@ import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, packName, packOf, print, worker } from './scripts/worker.ts';
 import { othersOf, type Known } from './scripts/audio-lines.ts';
-import { current, enough, fitting, FOLDER, roles, soundsIn } from './scripts/people.ts';
+import { bundlesOf, familiesOf, joined, largest, type Bundles } from './scripts/bundles.ts';
+import { current, enough, fitting, FOLDER, layoutOf, roles, soundsIn } from './scripts/people.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { ALL } from './src/app/lib/exams.ts';
 import { linesOf, type Exam } from './src/app/lib/types.ts';
@@ -107,9 +109,9 @@ function site(skills: Table, academic: Table, people: readonly Pack[]): Plugin {
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
-      // public/ may have the sounds of somebody whom this version does not offer. They would only take room.
-      const folder = `${options.dir}/${FOLDER.replace('public/', '')}`, here = new Set(people.filter(p => !p.away).map(p => `${p.person}/${p.exam}`));
-      for (const who of existsSync(folder) ? readdirSync(folder) : []) for (const exam of readdirSync(`${folder}/${who}`)) if (!here.has(`${who}/${exam}`)) rmSync(`${folder}/${who}/${exam}`, { recursive: true });
+      // public/ has a file for each sound of other people. The site has them in bundles, and only those of the people whom this version offers.
+      rmSync(`${options.dir}/${FOLDER.replace('public/', '')}`, { recursive: true, force: true });
+      for (const p of people.filter(x => !x.away)) for (const [file, ids] of Object.entries(p.files)) { mkdirSync(dirname(`${options.dir}/${file}`), { recursive: true }); writeFileSync(`${options.dir}/${file}`, joined(ids, p.soundOf)); }
       const all = readdirSync(options.dir!, { recursive: true, encoding: 'utf8' }).filter(f => statSync(`${options.dir}/${f}`).isFile());
       for (const f of all) if (statSync(`${options.dir}/${f}`).size > LIMIT) throw new Error(`${f} is over 25 MiB, which Cloudflare refuses`);
       ending = [summary(status), ...(away.length ? [`Other examiners that are not in the site this time: ${named(away)}. “npm run people” says why.`] : []),
@@ -180,27 +182,31 @@ function firstOf(bundle: Record<string, { type: string; fileName: string; module
 }
 
 /** Tests get only these people, for these exams: a short tone for each line. PACKS_AWAY=gese-5/callum makes a build that could not get his sounds. */
-const FAKE_PACKS: Record<string, string[]> = { 'gese-5': ['george', 'callum', 'megan'], 'ielts-ukvi': ['emma', 'callum'] }, TONE = './test/fixture/tone.mp3';
+const FAKE_PACKS: Record<string, string[]> = { 'gese-5': ['george', 'callum', 'megan'], 'ielts-ukvi': ['emma', 'callum'] }, TONE = './test/fixture/tone.mp3', FAKE_MOST = 60_000, FAKE_LEAST = 20_000;
 /** The sounds of somebody else who can be the examiner of an exam. `away`: they are in a release, but this build does not have them. Then nobody is offered them. */
-interface Pack { exam: string; person: string; sounds: Known; away: boolean; /** Away because the site would have too many files. */ full?: true }
+interface Pack extends Bundles { exam: string; person: string; sounds: Known; families: string[]; soundOf: (id: string) => Uint8Array; away: boolean; /** Away because the site would have too many files. */ full?: true }
 function packs(fake: boolean): Pack[] {
   if (fake) {
     const tone = readFileSync(path(TONE)), away = process.env['PACKS_AWAY']?.split(',') ?? [];
-    return Object.entries(FAKE_PACKS).flatMap(([exam, who]) => othersOf(exam).filter(p => who.includes(p.id)).map(({ id: person }) => ({ exam, person, sounds: Object.fromEntries(linesOf(FAKE[exam]!()).map(l => [l.id, [tone.length, print(tone)] as const])), away: away.includes(packName(exam, person)) })));
+    return Object.entries(FAKE_PACKS).flatMap(([exam, who]) => {
+      const order = linesOf(FAKE[exam]!()).map(l => l.id), sounds: Known = Object.fromEntries(order.map(id => [id, [tone.length, print(tone)] as const])), families = familiesOf(largest(order, [sounds]), FAKE_MOST, FAKE_LEAST);
+      return othersOf(exam).filter(p => who.includes(p.id)).map(({ id: person }) => ({ exam, person, sounds, families, soundOf: () => tone, ...bundlesOf(exam, person, order, families, sounds), away: away.includes(packName(exam, person)) }));
+    });
   }
-  const all = roles().flatMap((r): Pack[] => {
-    const here = current(r, soundsIn(path(`./${FOLDER}/${r.person.id}/${r.id}`)) ?? {}), there = current(r, r.own?.pack?.sounds ?? {}), pack = { exam: r.id, person: r.person.id };
-    return enough(r, here) ? [{ ...pack, sounds: here, away: false }] : Object.keys(there).length ? [{ ...pack, sounds: there, away: true }] : [];
-  });
-  const rest = readdirSync(path('./public'), { recursive: true, encoding: 'utf8' }).filter(f => !`public/${f.replaceAll('\\', '/')}/`.startsWith(`${FOLDER}/`) && statSync(path(`./public/${f}`)).isFile()).length + BUILT, fit = fitting(all.filter(p => !p.away), MOST - rest);
-  return all.map(p => (p.away || fit.has(p) ? p : { ...p, away: true, full: true }));
+  const some = roles().flatMap(r => {
+    const folder = path(`./${FOLDER}/${r.person.id}/${r.id}`), here = current(r, soundsIn(folder) ?? {}), there = current(r, r.own?.pack?.sounds ?? {}), one = { r, exam: r.id, person: r.person.id, soundOf: (id: string) => readFileSync(`${folder}/${id}.mp3`) };
+    return enough(r, here) ? [{ ...one, sounds: here, away: false }] : Object.keys(there).length ? [{ ...one, sounds: there, away: true }] : [];
+  }), layouts = new Map([...new Set(some.map(p => p.exam))].map(id => { const mine = some.filter(p => p.exam === id); return [id, layoutOf(mine[0]!.r.exam, mine.map(p => p.sounds))]; }));
+  const all = some.map(({ r: _, ...p }): Pack => { const { order, families } = layouts.get(p.exam)!; return { ...p, families, ...bundlesOf(p.exam, p.person, order, families, p.sounds) }; });
+  const rest = readdirSync(path('./public'), { recursive: true, encoding: 'utf8' }).filter(f => !`public/${f.replaceAll('\\', '/')}/`.startsWith(`${FOLDER}/`) && statSync(path(`./public/${f}`)).isFile()).length + BUILT, fit = fitting(all.filter(p => !p.away).map(p => ({ exam: p.exam, person: p.person, files: Object.keys(p.files).length, p })), MOST - rest), fits = new Set([...fit].map(f => f.p));
+  return all.map(p => (p.away || fits.has(p) ? p : { ...p, away: true, full: true }));
 }
-/** What the page has to know about them: see src/app/examiner/voice.ts. */
-function offers(all: readonly Pack[], fake: boolean): Offers {
+/** What the page has to know about them: see src/app/examiner/voice.ts. `single`: the dev server has no bundles. */
+function offers(all: readonly Pack[], fake: boolean, single: boolean): Offers {
   const here = all.filter(p => !p.away);
   return Object.fromEntries([...new Set(here.map(p => p.exam))].map(id => {
     const exam = fake ? FAKE[id]!() : JSON.parse(readFileSync(path(`./content/${id}.json`), 'utf8')) as Exam, lines = linesOf(exam);
-    return [id, { sample: lines[0]!.id, people: Object.fromEntries(here.filter(p => p.exam === id).map(({ person, sounds }) => [person, { size: Object.values(sounds).reduce((n, [size]) => n + size, 0), usual: lines.filter(l => !Object.hasOwn(sounds, l.id)).map(l => l.id) }])) }];
+    return [id, { sample: lines[0]!.id, ...(!single && { families: here.find(p => p.exam === id)!.families }), people: Object.fromEntries(here.filter(p => p.exam === id).map(({ person, sounds, mark }) => [person, { ...(!single && { mark }), size: Object.values(sounds).reduce((n, [size]) => n + size, 0), usual: lines.filter(l => !Object.hasOwn(sounds, l.id)).map(l => l.id) }])) }];
   }));
 }
 
@@ -232,10 +238,9 @@ function offline(fake: boolean, skills: Table, people: readonly Pack[]): Plugin 
             for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
           } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
         }
-        const others = Object.fromEntries(people.filter(p => voices[p.exam]).map(({ exam, person, sounds, away }) => {
-          if (fake && !away) for (const id of Object.keys(sounds)) this.emitFile({ type: 'asset', fileName: `audio/people/${person}/${exam}/${id}.mp3`, source: readFileSync(path(TONE)) });
+        const others = Object.fromEntries(people.filter(p => voices[p.exam]).map(({ exam, person, sounds, away, mark }) => {
           const usual = Object.keys(voices[exam]!).map(p => p.slice(`audio/${exam}/`.length, -4)); // a made-up exam leaves some sounds out, and then they are in no list
-          return [packName(exam, person), packOf(usual, fake ? Object.fromEntries(Object.entries(sounds).filter(([id]) => usual.includes(id))) : sounds, away)];
+          return [packName(exam, person), packOf(usual, fake ? Object.fromEntries(Object.entries(sounds).filter(([id]) => usual.includes(id))) : sounds, away, mark)];
         }));
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
@@ -250,13 +255,13 @@ function offline(fake: boolean, skills: Table, people: readonly Pack[]): Plugin 
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
         const version = hash.update(sw).digest('hex').slice(0, 12);
         if (page?.type === 'asset') page.source = String(page.source).replace(builtMeta, m => `${m}\n    <meta name="version" content="${version}" />`); // the worker tells by it whether a page is of its version
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, version, ['', ...own, ...extra], voices, more, prints, others) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, version, ['', ...own, ...extra], voices, more, prints, others, Object.fromEntries(people.filter(p => voices[p.exam] && !p.away).map(p => [p.exam, p.families]))) });
       },
     },
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   /** What the app has of each exam, from the content itself: see src/config.ts. */
   const said = process.env['SKILLS']; if ((said || process.env['PACKS_AWAY']) && !fake) throw new Error('SKILLS and PACKS_AWAY are only for a build with the invented content');
@@ -265,7 +270,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [credits(), site(skills, academic, people), offline(fake, skills, people)],
     resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : COMING.filter(id => !Object.hasOwn(REAL, id)).map(id => ({ find: `#content/${id}`, replacement: path('./content/gese-5.json') })) /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
-    define: { __PACKS__: JSON.stringify(offers(people, fake)), __SKILLS__: JSON.stringify(skills), __ACADEMIC__: JSON.stringify(academic), __PARTLY__: JSON.stringify(partly), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    define: { __PACKS__: JSON.stringify(offers(people, fake, command === 'serve')), __SKILLS__: JSON.stringify(skills), __ACADEMIC__: JSON.stringify(academic), __PARTLY__: JSON.stringify(partly), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 }, // the build machine of Cloudflare can be several times slower than ours

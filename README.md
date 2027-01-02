@@ -61,7 +61,7 @@ After a release, the next opening still shows the stored version at once and fet
 
 The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (The listening examiner, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
 
-Then it gets the sounds of other people as the examiner, about 330 MB: from the release that `scripts/people/` names, and what that does not give from the live site, line by line. This step ends after 3 minutes. If somebody's sounds cannot be had, the site is published without that voice, and whoever has it stored keeps it for the next time.
+Then it gets the sounds of other people as the examiner, about 330 MB: from the release that `scripts/people/` names, and what that does not give from the live site. That works only if neither the sounds nor the lines of the exam have changed since. This step ends after 3 minutes. If somebody's sounds cannot be had, the site is published without that voice, and whoever has it stored keeps it for the next time.
 
 If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.
 

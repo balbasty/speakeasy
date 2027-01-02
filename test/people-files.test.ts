@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { hashOf, outdated, personClips, seedOf, written, type Own } from '../scripts/audio-lines.ts';
+import { bundlesOf, joined } from '../scripts/bundles.ts';
 import { clipsOf, current, enough, fitting, gaps, getPacks, holds, isFree, LIMIT, oddPack, packed, pinsOf, RELEASED, roles, SITE, soundsIn, summary, unfit, unpacked, type Pin, type Role } from '../scripts/people.ts';
 import { asHeard, far, fine, inOrder, setWay, strange, wayOf, ways } from '../scripts/takes.ts';
 import { download, type Host } from '../scripts/download.ts';
@@ -19,17 +20,17 @@ const sound = (n: number) => new Uint8Array(2500 + n).fill(n), folderOf = (p: Pi
 /** Three people with a few sounds. The numbers say how long each sound is, and what is in it. */
 function pin(person: string, id: string, sounds: Record<string, number>): { pin: Pin; bytes: Buffer } {
   const from = join(dir, `made-${person}-${id}`); mkdirSync(from); for (const [line, n] of Object.entries(sounds)) writeFileSync(join(from, `${line}.mp3`), sound(n));
-  const { bytes, pack } = packed(from, 'voices-1'); return { pin: { name: `${id}/${person}`, id, person, pack }, bytes };
+  const { bytes, pack } = packed(from, 'voices-1'); return { pin: { name: `${id}/${person}`, id, person, pack, files: bundlesOf(id, person, Object.keys(sounds), ['a'], pack.sounds).files }, bytes };
 }
 const three = () => [pin('callum', 'one', { b: 2, a: 1, 'a-2': 3 }), pin('megan', 'one', { a: 4 }), pin('callum', 'two', { a: 5, c: 6 })];
-type Answer = (x: { pin: Pin; bytes: Buffer }, line: string | null) => Response;
+type Answer = (x: { pin: Pin; bytes: Buffer }, lines: string[] | null) => Response;
 const none: Answer = () => new Response('', { status: 404 }), wrong: Answer = () => new Response('<html>'), busy: Answer = () => new Response('', { status: 429 });
-const has: Answer = ({ pin: p, bytes }, line) => new Response(new Uint8Array(line === null ? bytes : unpacked(bytes, p.pack)![line]!));
+const has: Answer = ({ pin: p, bytes }, lines) => new Response(new Uint8Array(!lines ? bytes : joined(lines, l => unpacked(bytes, p.pack)![l]!)));
 function places(all: ReturnType<typeof three>, release: Answer, site: Answer, slow = 0) {
   const asked: string[] = [], log: string[] = []; let time = 0;
   const get = (async (url: string) => {
     time += slow; const mine = all.find(x => url === RELEASED(x.pin.pack.release, `${x.pin.pack.sha256}.bin`)); if (mine) { asked.push(`r ${mine.pin.name}`); return release(mine, null); }
-    for (const x of all) for (const line of Object.keys(x.pin.pack.sounds)) if (url === SITE(x.pin.id, x.pin.person, line)) { asked.push(`s ${x.pin.name} ${line}`); return site(x, line); }
+    for (const x of all) for (const [file, lines] of Object.entries(x.pin.files)) if (url === SITE(file)) { asked.push(`s ${x.pin.name} ${lines.join()}`); return site(x, lines); }
     throw new Error(url);
   }) as typeof fetch;
   return { asked, log, time: () => time, run: (more = {}) => getPacks(root(), all.map(x => x.pin), { get, now: () => time, wait: async ms => { time += ms; }, log: m => log.push(m), ...more }) };
@@ -52,10 +53,13 @@ describe('getting the voices for the site', () => {
     const all = three(), p = places(all, has, none), got = await p.run(); expect(p.asked).toEqual(['r one/callum', 'r one/megan', 'r two/callum']); expect(got.away).toEqual({}); expect(got.here.sort()).toEqual(['one/callum', 'one/megan', 'two/callum']); for (const x of all) expect(holds(folderOf(x.pin), x.pin.pack)).toBe(true);
     const again = places(all, busy, busy); expect((await again.run()).here).toHaveLength(3); expect(again.asked).toEqual([]); expect(existsSync(`${root()}.new`)).toBe(false); expect(summary(got)).toBe('Other examiners: all 3 are in the site.');
   });
-  it.each([['is not there', none], ['sends something else', wrong], ['refuses', busy]])('asks the live site for each sound if the release %s', async (_, r) => { const all = three(), p = places(all, r, has), got = await p.run(); expect(got.away).toEqual({}); expect(p.asked.filter(a => a.startsWith('s'))).toHaveLength(6); for (const x of all) expect(holds(folderOf(x.pin), x.pin.pack)).toBe(true); });
+  it.each([['is not there', none], ['sends something else', wrong], ['refuses', busy]])('asks the live site for each of its files if the release %s', async (_, r) => { const all = three(), p = places(all, r, has), got = await p.run(); expect(got.away).toEqual({}); expect(p.asked.filter(a => a.startsWith('s')).sort()).toEqual(['s one/callum a,a-2', 's one/callum b', 's one/megan a', 's two/callum a', 's two/callum c']); for (const x of all) expect(holds(folderOf(x.pin), x.pin.pack)).toBe(true); });
   it('has all sounds of a person or none, says why, and does not fail', async () => {
-    const all = three(), p = places(all, none, (x, line) => (x.pin.name === 'one/callum' && line === 'b' ? wrong(x, line) : has(x, line))), got = await p.run(); expect(Object.keys(got.away)).toEqual(['one/callum']); expect(got.away['one/callum']).toBe('Our release: status 404; Our site: not the expected file');
+    const all = three(), p = places(all, none, (x, lines) => (x.pin.name === 'one/callum' && lines!.includes('b') ? wrong(x, lines) : has(x, lines))), got = await p.run(); expect(Object.keys(got.away)).toEqual(['one/callum']); expect(got.away['one/callum']).toBe('Our release: status 404; Our site: not the expected file');
     expect(existsSync(folderOf(all[0]!.pin))).toBe(false); expect(readdirSync(root()).sort()).toEqual(['callum', 'megan']); expect(got.here).toHaveLength(2); expect(summary(got)).toMatch(/MISSING[^]*one\/callum: Our release/); expect(JSON.stringify(got) + p.log.join()).not.toMatch(/https?:/);
+  });
+  it('takes no sound from the live site that is not exactly the one of the pins, or not all there', async () => {
+    for (const change of [(b: Uint8Array) => { b[b.length - 9]! ^= 1; return b; }, (b: Uint8Array) => b.subarray(0, -1)]) { const all = three(), got = await places(all, none, (x, l) => new Response(l!.includes('a-2') ? change(Buffer.from(joined(l!, i => unpacked(x.bytes, x.pin.pack)![i]!))) as BodyInit : has(x, l).body)).run(); expect(Object.keys(got.away)).toEqual(['one/callum']); rmSync(dir, { recursive: true }); mkdirSync(dir); }
   });
   it('is quick where no release exists yet and the site has nothing', async () => { const all = three(), p = places(all, none, none), got = await p.run(); expect(Object.keys(got.away)).toHaveLength(3); expect(p.time()).toBe(0); expect(existsSync(join(root(), 'callum'))).toBe(false); });
   it('begins nothing after its limit', async () => { const p = places(three(), has, has, 0.6 * LIMIT), got = await p.run(); expect(p.time()).toBeLessThan(2 * LIMIT); expect(Object.values(got.away).join()).toMatch(/out of time|^$/); expect(got.here.length + Object.keys(got.away).length).toBe(3); });
@@ -80,10 +84,10 @@ describe('a place that has many files', () => {
 });
 
 describe('the room on the site', () => {
-  const sounds = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, [3000, 'x'] as const])), all = ['a', 'b'].flatMap(exam => ['x', 'y', 'z'].map(person => ({ exam, person, sounds: sounds(10) }))), fit = (room: number, list = all) => [...fitting(list, room, ['x', 'y', 'z'], ['a', 'b'])].map(p => `${p.exam}/${p.person}`);
+  const all = ['a', 'b'].flatMap(exam => ['x', 'y', 'z'].map(person => ({ exam, person, files: 10 }))), fit = (room: number, list = all) => [...fitting(list, room, ['x', 'y', 'z'], ['a', 'b'])].map(p => `${p.exam}/${p.person}`);
   it('is for everybody, if there is enough', () => { expect(fit(60)).toHaveLength(6); });
   it('goes to the first people of every exam, whatever the order they come in', () => { expect(fit(59)).toEqual(['a/x', 'b/x', 'a/y', 'b/y', 'a/z']); expect(fit(25)).toEqual(['a/x', 'b/x']); expect(fit(25, all.toReversed())).toEqual(['a/x', 'b/x']); expect(fit(9)).toEqual([]); expect(fit(-1)).toEqual([]); });
-  it('does not skip somebody for a smaller one, so that it stays the same people', () => { const list = all.map(p => (p.person === 'y' && p.exam === 'a' ? { ...p, sounds: sounds(30) } : p)); expect(fit(45, list)).toEqual(['a/x', 'b/x']); });
+  it('does not skip somebody for a smaller one, so that it stays the same people', () => { const list = all.map(p => (p.person === 'y' && p.exam === 'a' ? { ...p, files: 30 } : p)); expect(fit(45, list)).toEqual(['a/x', 'b/x']); });
 });
 
 describe('the sounds of today', () => {

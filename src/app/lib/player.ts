@@ -1,9 +1,10 @@
+import { fromBundle, isComing, letGo } from './bundles.ts';
 import { EVERY, STILL, look, verdict, watch } from './still.ts';
 
 /** `blocked`: the browser wants a tap first, or it has not begun the sound within eight seconds. `missing`: there is no sound, so the words are shown instead. */
 export type Sound = 'idle' | 'loading' | 'playing' | 'blocked' | 'missing';
-/** Whose sounds: a folder with a file for each line. `without`: the lines that are not in it. */
-export interface Voice { folder: string; without?: ReadonlySet<string> }
+/** Whose sounds: a folder with a file for each line. `without`: the lines that are not in it. `bundle`: the site has no such files, but several lines in one, and this says where a line is. Then only the service worker has the single ones, as far as it has stored them. */
+export interface Voice { folder: string; without?: ReadonlySet<string>; bundle?: ((id: string) => string) | undefined }
 const SOON = 6000; // milliseconds: so long may a sound take that another voice can stand in for
 
 /** WebKit refuses a good sound now and then: one start in four of a recording of two minutes, and one in four of the tries after that. So long it waits before each new try, in milliseconds, and all of it is well below the time of the guard. The address of the file in place of its bytes was never refused, but it needs the network. */
@@ -20,6 +21,7 @@ export class Player {
   private ended: (() => void) | null = null;
   private readonly loading = new Set<AbortController>();
   private readonly early = new Set<string>(); // the lines to have ready, whoever speaks
+  private readonly late = new Map<string, () => void>(); // for a line that is on its way in a bundle: the next voice says it
   private voices: readonly Voice[];
   private closed = false;
   private sounding = false;
@@ -71,10 +73,17 @@ export class Player {
   private async get(id: string): Promise<string | null> {
     const from = this.voices.filter(v => !v.without?.has(id)), whose = this.voices;
     for (const [n, v] of from.entries()) {
-      const url = await this.fetch(`${v.folder}${id}.mp3`, this.patience ?? (n < from.length - 1 ? SOON : 10_000));
-      if (url || this.closed || this.voices !== whose) return url;
+      const last = n === from.length - 1, limit = this.patience ?? (last ? 10_000 : SOON), at = v.bundle?.(id), gone = () => this.closed || this.voices !== whose;
+      const late = at && !last ? new Promise<null>(r => { this.late.set(id, () => r(null)); }) : null;
+      let url = !at || (!isComing(at) && navigator.serviceWorker?.controller) ? await this.fetch(`${v.folder}${id}.mp3`, limit) : null;
+      if (!url && at && !gone()) url = await this.cut(at, id, limit, late);
+      if (url || gone()) return url;
     }
     return null;
+  }
+  /** A bundle may take longer than a single sound, as long as it goes on arriving: the limit is for how long nothing comes. But nobody waits for a line that long: see `play`. */
+  private async cut(at: string, id: string, patience: number, late: Promise<null> | null): Promise<string | null> {
+    const comes = fromBundle(at, id, this, patience), b = await (late ? Promise.race([comes, late]) : comes); return b && URL.createObjectURL(b);
   }
   private async fetch(file: string, patience: number): Promise<string | null> {
     const stop = new AbortController(), begin = () => setTimeout(() => stop.abort(), patience); let timer = begin();
@@ -95,6 +104,7 @@ export class Player {
     if (voices.map(v => v.folder).join() === this.voices.map(v => v.folder).join()) return;
     this.voices = voices;
     for (const l of this.loading) l.abort();
+    letGo(this);
     const old = [...this.files.values()]; this.files.clear();
     for (const f of old) void f.then(url => { if (url) URL.revokeObjectURL(url); });
     this.prepare([...this.early]);
@@ -129,8 +139,9 @@ export class Player {
     for (const [at, x] of list.entries()) {
       const say = (s: Sound) => { if (mine === this.turn) this.onChange(s, at); };
       say('loading');
+      const hurry = typeof x === 'string' ? setTimeout(() => this.late.get(x)?.(), SOON) : undefined;
       const url = typeof x === 'string' ? await this.file(x) : URL.createObjectURL(x), done = () => { if (url && typeof x !== 'string') URL.revokeObjectURL(url); };
-      if (mine !== this.turn) return done();
+      clearTimeout(hurry); if (mine !== this.turn) return done();
       if (!url) return say('missing');
       const over = new Promise<void>(r => { this.ended = r; });
       this.audio.src = url; this.holder = mine; this.stuck = 0; const enough = this.guard(mine);
@@ -164,6 +175,7 @@ export class Player {
     this.turn++; this.sounding = false; this.audio.pause(); this.ended?.(); this.audio.removeAttribute('src');
     this.closed = true;
     for (const l of this.loading) l.abort();
+    letGo(this);
     for (const f of this.files.values()) void f.then(url => { if (url) URL.revokeObjectURL(url); });
     this.files.clear();
   }
